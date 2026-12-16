@@ -1,0 +1,45 @@
+# Phase 3 (NOT yet approved to run at scale): resumable 1m/5m/15m/1h archive download in shards.
+name: data-download
+on:
+  workflow_dispatch:
+    inputs:
+      interval: {default: "1m"}
+      start: {default: "2023-01"}
+      end: {default: "2026-11"}
+      shards: {default: "8"}
+      symbols: {default: ""}          # empty = all pairs in historical_universe (registry filter added after approval)
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      DATA_ROOT: /home/runner/binance_data
+      MANIFEST: data_coverage/manifests/${{ inputs.interval }}_shard${{ matrix.shard }}.jsonl
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p data_coverage/manifests
+      - name: Download (resumable, checksum-verified)
+        run: python3 pipeline/download.py --trust-manifest --intervals ${{ inputs.interval }} --start ${{ inputs.start }} --end ${{ inputs.end }} --shard ${{ matrix.shard }}/${{ inputs.shards }} --symbols "${{ inputs.symbols }}" --max-minutes 240
+      - name: Validate
+        run: python3 pipeline/validate.py ${{ inputs.interval }} && mv data_coverage/integrity_${{ inputs.interval }}.csv data_coverage/integrity_${{ inputs.interval }}_shard${{ matrix.shard }}_$(date +%Y%m%d%H%M).csv
+      - name: Pack and upload to release (assets < 2 GiB)
+        run: |
+          TAG=data-${{ inputs.interval }}-v1
+          gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --title "$TAG raw archives" --notes "Raw data.binance.vision zips. See data_coverage/release_index/."
+          for p in $(python3 pipeline/pack_release.py ${{ inputs.interval }}_shard${{ matrix.shard }}); do gh release upload $TAG $DATA_ROOT/out/$p --clobber; done
+      - name: Commit manifests and reports
+        if: always()
+        run: |
+          git config user.name "scan-bot"; git config user.email "scan-bot@users.noreply.github.com"
+          git add data_coverage
+          git diff --cached --quiet && exit 0
+          git commit -m "data: ${{ inputs.interval }} shard ${{ matrix.shard }}"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep $((RANDOM % 20 + 5)); done

@@ -31,7 +31,7 @@ for b in bases:
     c = get(f"{CG}coins/{cid}?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false")
     if c:
         cache["coins"][cid] = dict(name=c.get("name"), symbol=c.get("symbol"), categories=c.get("categories"),
-            description=(c.get("description") or {}).get("en", "")[:1500], homepage=(c.get("links") or {}).get("homepage", [""])[0],
+            description=(c.get("description") or {}).get("en", "")[:1500], homepage=((c.get("links") or {}).get("homepage") or [""])[0],
             genesis_date=c.get("genesis_date"), asset_platform=c.get("asset_platform_id"), fetched_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
         json.dump(cache, open(OUT, "w"))
     time.sleep(2.5)
