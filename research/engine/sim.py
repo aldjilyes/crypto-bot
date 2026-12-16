@@ -129,3 +129,23 @@ def metrics(r):
                 avg_win_pct=round(w.mean() * 100, 2) if len(w) else 0, avg_loss_pct=round(l.mean() * 100, 2) if len(l) else 0,
                 pf=round(pf, 3), ci95_mean_pct=[round(np.percentile(bs, 2.5) * 100, 3), round(np.percentile(bs, 97.5) * 100, 3)],
                 max_consec_losses=mx, mean_ex_top5_pct=round(srt[5:].mean() * 100, 3) if len(r) > 5 else None)
+
+def account_multi(trades, start=37.0, slots=5, universe_info=None):
+    """Bigger account split into `slots` equal positions (each >= min notional). A new trade takes a free slot sized
+    balance/slots (re-computed at entry). Same notional/step/risk rules as account(). Concurrent positions allowed."""
+    cash = start; open_pos = []; peak = start; mdd = 0; taken = 0; skipped = {"full": 0, "notional": 0, "risk": 0, "same_coin": 0}
+    def equity(): return cash + sum(p["val"] for p in open_pos)
+    for t in sorted(trades, key=lambda x: (x["entry_min"], -x.get("rank", 0))):
+        for p in [p for p in open_pos if p["exit_min"] < t["entry_min"]]:
+            cash += p["val"] * (1 + p["r"]); open_pos.remove(p); eq = equity(); peak = max(peak, eq); mdd = max(mdd, 1 - eq / peak)
+        if len(open_pos) >= slots: skipped["full"] += 1; continue
+        if any(p["sym"] == t["sym"] for p in open_pos): skipped["same_coin"] += 1; continue
+        info = (universe_info or {}).get(t["sym"], {}); mn = max(5.0, info.get("min_notional", 5.0)); step = float(info.get("step") or 0)
+        size = min(cash, equity() / slots); qty = size * (1 - FEE) / t["entry"]
+        if step > 0: qty = np.floor(qty / step) * step
+        notional = qty * t["entry"]
+        if notional < mn: skipped["notional"] += 1; continue
+        if t["stop_pct"] + 2 * FEE + 3 * t.get("slip", 0.001) > RISK_BUDGET: skipped["risk"] += 1; continue
+        cash -= notional; open_pos.append(dict(sym=t["sym"], val=notional, r=t["r"], exit_min=t["exit_min"])); taken += 1
+    for p in open_pos: cash += p["val"] * (1 + p["r"])
+    return dict(end=round(cash, 2), trades=taken, max_dd=round(mdd * 100, 1), skipped=skipped)
