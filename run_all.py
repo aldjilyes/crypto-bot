@@ -22,6 +22,7 @@ for f, to in [("p7_scan.py", 300), ("p8_scan.py", 300), ("p9_scan.py", 600), ("w
             continue
         watch.append(f"[{NAMES[f]}] {e}")
 
+if os.environ.get("TEST_NOTIFY") == "1": watch.append("🔔 اختبار إشعار — تجاهل هذه الرسالة")
 if not (trade or watch):
     print("no events", errs); raise SystemExit
 lines = []
