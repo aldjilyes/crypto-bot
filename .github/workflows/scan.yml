@@ -25,6 +25,8 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TEST_NOTIFY: ${{ inputs.test_notify }}
         run: python3 run_all.py
+      - name: Record live spreads
+        run: python3 spread_log.py || true
       - name: Save state and logs
         run: |
           git config user.name "scan-bot"
