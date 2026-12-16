@@ -1,0 +1,136 @@
+{
+ "{\"E\": \"E5\"}": {
+  "n": 446,
+  "mean_pct": 5.681,
+  "median_pct": 8.45,
+  "win_pct": 71.5,
+  "avg_win_pct": 10.62,
+  "avg_loss_pct": -6.73,
+  "pf": 3.965,
+  "ci95_mean_pct": [
+   4.839,
+   6.509
+  ],
+  "max_consec_losses": 3,
+  "mean_ex_top5_pct": 5.358,
+  "account_37usdt": {
+   "end": 37.0,
+   "trades": 0,
+   "max_dd": 0,
+   "skipped": {
+    "busy": 0,
+    "notional": 0,
+    "risk": 446
+   }
+  },
+  "account_7usdt": {
+   "end": 7.0,
+   "trades": 0,
+   "max_dd": 0,
+   "skipped": {
+    "busy": 0,
+    "notional": 0,
+    "risk": 446
+   }
+  },
+  "monthly_mean_pct": {
+   "2024-04": [
+    311,
+    6.76
+   ],
+   "2024-07": [
+    12,
+    0.95
+   ],
+   "2024-08": [
+    82,
+    -0.3
+   ],
+   "2024-12": [
+    41,
+    10.86
+   ]
+  },
+  "top_coins_share_of_net": [
+   [
+    "TRUUSDT",
+    0.02
+   ],
+   [
+    "ONGUSDT",
+    0.01
+   ],
+   [
+    "TAOUSDT",
+    0.01
+   ]
+  ]
+ },
+ "{\"E\": \"E6\"}": {
+  "n": 446,
+  "mean_pct": 2.89,
+  "median_pct": 4.001,
+  "win_pct": 83.9,
+  "avg_win_pct": 4.97,
+  "avg_loss_pct": -7.89,
+  "pf": 3.269,
+  "ci95_mean_pct": [
+   2.403,
+   3.37
+  ],
+  "max_consec_losses": 2,
+  "mean_ex_top5_pct": 2.763,
+  "account_37usdt": {
+   "end": 37.0,
+   "trades": 0,
+   "max_dd": 0,
+   "skipped": {
+    "busy": 0,
+    "notional": 0,
+    "risk": 446
+   }
+  },
+  "account_7usdt": {
+   "end": 7.0,
+   "trades": 0,
+   "max_dd": 0,
+   "skipped": {
+    "busy": 0,
+    "notional": 0,
+    "risk": 446
+   }
+  },
+  "monthly_mean_pct": {
+   "2024-04": [
+    311,
+    3.99
+   ],
+   "2024-07": [
+    12,
+    0.12
+   ],
+   "2024-08": [
+    82,
+    -2.51
+   ],
+   "2024-12": [
+    41,
+    6.18
+   ]
+  },
+  "top_coins_share_of_net": [
+   [
+    "XVGUSDT",
+    0.02
+   ],
+   [
+    "XAIUSDT",
+    0.02
+   ],
+   [
+    "GALAUSDT",
+    0.02
+   ]
+  ]
+ }
+}

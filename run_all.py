@@ -1,6 +1,6 @@
 # Runs all scanners once, collects events, opens a GitHub issue (and Telegram if secrets exist).
 import json, subprocess, os, urllib.request, time
-LABEL_TRADE = "صفقة — قاعدة مثبتة (ارتداد يوم الانهيار)"
+LABEL_TRADE = "مراقبة مهمة — يوم انهيار جماعي (لم تعد قاعدة مثبتة بعد اختبار الدقيقة، EXP-007)"
 LABEL_WATCH = "مراقبة — قاعدة غير مثبتة"
 NAMES = {"p7_scan.py": "P7 قوة مستقلة", "p8_scan.py": "P8 قوة +20%", "p9_scan.py": "P9 ارتداد من القاع", "wide_wake.py": "استيقاظ مبكر"}
 
@@ -30,7 +30,7 @@ if trade: lines += [f"## {LABEL_TRADE}"] + [f"- {x}" for x in trade]
 if watch: lines += [f"## {LABEL_WATCH}"] + [f"- {x}" for x in watch]
 lines += ["", "الأوامر يدخلها المستخدم بنفسه. ضع وقفًا حقيقيًا على Binance.", "@aldjilyes"]
 body = "\n".join(lines)
-title = ("🔴 صفقة: " if trade else "👀 مراقبة: ") + time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
+title = ("⚠️ يوم انهيار: " if trade else "👀 مراقبة: ") + time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
 print(title); print(body)
 
 tok, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")

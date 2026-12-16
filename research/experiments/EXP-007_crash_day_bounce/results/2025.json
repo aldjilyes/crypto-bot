@@ -1,0 +1,136 @@
+{
+ "{\"E\": \"E5\"}": {
+  "n": 820,
+  "mean_pct": 8.238,
+  "median_pct": 8.881,
+  "win_pct": 79.0,
+  "avg_win_pct": 12.05,
+  "avg_loss_pct": -6.12,
+  "pf": 7.414,
+  "ci95_mean_pct": [
+   7.543,
+   8.947
+  ],
+  "max_consec_losses": 5,
+  "mean_ex_top5_pct": 8.001,
+  "account_37usdt": {
+   "end": 37.0,
+   "trades": 0,
+   "max_dd": 0,
+   "skipped": {
+    "busy": 0,
+    "notional": 0,
+    "risk": 820
+   }
+  },
+  "account_7usdt": {
+   "end": 7.0,
+   "trades": 0,
+   "max_dd": 0,
+   "skipped": {
+    "busy": 0,
+    "notional": 0,
+    "risk": 820
+   }
+  },
+  "monthly_mean_pct": {
+   "2025-01": [
+    4,
+    -5.7
+   ],
+   "2025-02": [
+    315,
+    12.65
+   ],
+   "2025-04": [
+    64,
+    -1.98
+   ],
+   "2025-10": [
+    437,
+    6.68
+   ]
+  },
+  "top_coins_share_of_net": [
+   [
+    "VIDTUSDT",
+    0.01
+   ],
+   [
+    "ALICEUSDT",
+    0.01
+   ],
+   [
+    "LTOUSDT",
+    0.01
+   ]
+  ]
+ },
+ "{\"E\": \"E6\"}": {
+  "n": 820,
+  "mean_pct": 4.167,
+  "median_pct": 3.83,
+  "win_pct": 88.7,
+  "avg_win_pct": 5.55,
+  "avg_loss_pct": -6.65,
+  "pf": 6.522,
+  "ci95_mean_pct": [
+   3.783,
+   4.544
+  ],
+  "max_consec_losses": 2,
+  "mean_ex_top5_pct": 4.048,
+  "account_37usdt": {
+   "end": 37.0,
+   "trades": 0,
+   "max_dd": 0,
+   "skipped": {
+    "busy": 0,
+    "notional": 0,
+    "risk": 820
+   }
+  },
+  "account_7usdt": {
+   "end": 7.0,
+   "trades": 0,
+   "max_dd": 0,
+   "skipped": {
+    "busy": 0,
+    "notional": 0,
+    "risk": 820
+   }
+  },
+  "monthly_mean_pct": {
+   "2025-01": [
+    4,
+    -1.08
+   ],
+   "2025-02": [
+    315,
+    3.67
+   ],
+   "2025-04": [
+    64,
+    0.37
+   ],
+   "2025-10": [
+    437,
+    5.13
+   ]
+  },
+  "top_coins_share_of_net": [
+   [
+    "WIFUSDT",
+    0.01
+   ],
+   [
+    "AIUSDT",
+    0.01
+   ],
+   [
+    "AXLUSDT",
+    0.01
+   ]
+  ]
+ }
+}

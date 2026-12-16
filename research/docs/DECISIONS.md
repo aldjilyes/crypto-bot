@@ -43,3 +43,9 @@
 - A live spread snapshot (2026-12-17) shows median half-spreads well below the frozen slippage tiers: about 0.04 % vs 0.10 % for the 2–10 M tier, and 0.07 % vs 0.25 % for the 0.5–2 M tier. A forward spread log now runs hourly.
 - **Not done:** the criteria were not changed, and H3/H4 were not re-scored. A criteria-v2 cost model may be proposed after enough spread data, and would apply only to hypotheses registered afterwards. Any H3-derived hypothesis must treat 2023 as already seen.
 - The 37 USDT account track (user request) is reported next to 7 USDT. It does not change any gate.
+
+## 2026-12-17 01:00 — EXP-006 and EXP-007 rejected; crash-bounce downgraded
+- EXP-006: the regime filter does not rescue H3/H4 (2024 +0.16 %, 2025 −0.69 % for H3).
+- EXP-007: the crash-day bounce is concentrated in 3–4 days. A one-position trader taking the first signal of each day: 2024 +5.05 % (n 10), 2025 −3.24 % (n 15). It is no longer called proven.
+- Live scanner: crash-day alerts relabelled "⚠️ يوم انهيار / مراقبة" instead of "صفقة".
+- **Status after 7 experiments (51 configurations): no rule passes. No strategy is approved.**
