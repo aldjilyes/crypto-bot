@@ -28,7 +28,7 @@ if not (trade or watch):
 lines = []
 if trade: lines += [f"## {LABEL_TRADE}"] + [f"- {x}" for x in trade]
 if watch: lines += [f"## {LABEL_WATCH}"] + [f"- {x}" for x in watch]
-lines += ["", "الأوامر يدخلها المستخدم بنفسه. ضع وقفًا حقيقيًا على Binance."]
+lines += ["", "الأوامر يدخلها المستخدم بنفسه. ضع وقفًا حقيقيًا على Binance.", "@aldjilyes"]
 body = "\n".join(lines)
 title = ("🔴 صفقة: " if trade else "👀 مراقبة: ") + time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
 print(title); print(body)

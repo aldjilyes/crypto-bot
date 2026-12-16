@@ -12,7 +12,7 @@ def gh(path, method="GET", data=None):
         data=json.dumps(data).encode() if data else None,
         headers={"Authorization": f"Bearer {TOK}", "Accept": "application/vnd.github+json"})
     return json.load(urllib.request.urlopen(req, timeout=20))
-def comment(n, txt): gh(f"issues/{n}/comments", "POST", {"body": txt})
+def comment(n, txt): gh(f"issues/{n}/comments", "POST", {"body": txt + "\n\n@aldjilyes"})
 def close(n): gh(f"issues/{n}", "PATCH", {"state": "closed"})
 def f(x): return f"{x:.8g}"
 
