@@ -48,7 +48,7 @@ class Sym:
     @classmethod
     def get(cls, s):
         if s not in cls._cache:
-            if len(cls._cache) > 60: cls._cache.clear()
+            if len(cls._cache) > 8: cls._cache.clear()
             cls._cache[s] = Sym(s)
         return cls._cache[s]
     def qv24(self, minute):
@@ -104,7 +104,7 @@ def account(trades, start=7.0, universe_info=None):
     bal = start; free = -1; peak = start; mdd = 0; taken = 0; skipped = {"busy": 0, "notional": 0, "risk": 0}; curve = []
     for t in sorted(trades, key=lambda x: (x["entry_min"], -x.get("rank", 0))):
         if t["entry_min"] < free: skipped["busy"] += 1; continue
-        info = (universe_info or {}).get(t["sym"], {}); mn = info.get("min_notional", 5.0); step = float(info.get("step") or 0)
+        info = (universe_info or {}).get(t["sym"], {}); mn = max(5.0, info.get("min_notional", 5.0)); step = float(info.get("step") or 0)   # min notional >= 5: historical filters unknown
         qty = bal * (1 - FEE) / t["entry"]
         if step > 0: qty = np.floor(qty / step) * step
         notional = qty * t["entry"]
@@ -122,7 +122,8 @@ def metrics(r):
     cons = mx = 0
     for x in r:
         cons = cons + 1 if x <= 0 else 0; mx = max(mx, cons)
-    rng = np.random.default_rng(0); bs = rng.choice(r, (10000, len(r))).mean(1)
+    rng = np.random.default_rng(0); ch = max(1, min(10000, int(2e7 // len(r))))
+    bs = np.concatenate([rng.choice(r, (ch, len(r))).mean(1) for _ in range(-(-10000 // ch))])[:10000]
     srt = np.sort(r)[::-1]
     return dict(n=len(r), mean_pct=round(r.mean() * 100, 3), median_pct=round(np.median(r) * 100, 3), win_pct=round(len(w) / len(r) * 100, 1),
                 avg_win_pct=round(w.mean() * 100, 2) if len(w) else 0, avg_loss_pct=round(l.mean() * 100, 2) if len(l) else 0,

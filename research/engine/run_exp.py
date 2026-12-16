@@ -8,11 +8,11 @@ def ymin(y): return int(dt.datetime(y, 1, 1, tzinfo=dt.timezone.utc).timestamp()
 def h1_signals(S, V, R, lo, hi):
     b = S.b5; qv = b["qv"]; n = len(qv); t = S.t5 + 5                      # signal time = bar close (minute)
     if n < 300: return []
-    from numpy.lib.stride_tricks import sliding_window_view as sw
-    med = np.full(n, np.nan); med[288:] = np.median(sw(qv[:-1], 288), axis=1)[: n - 288]
+    import pandas as pd
+    med = pd.Series(qv).shift(1).rolling(288, min_periods=288).median().values
     cs = np.concatenate([[0], np.cumsum(qv)]); liq = np.full(n, 0.0); liq[288:] = cs[288:n] - cs[0:n - 288]
     ret = b["c"] / b["o"] - 1; tk = np.divide(b["tbq"], qv, out=np.zeros(n), where=qv > 0)
-    m = (qv >= V * med) & (ret >= R) & (ret <= 0.08) & (tk >= 0.55) & (liq >= 5e5) & (t >= lo) & (t < hi)
+    m = (med > 0) & (qv >= V * med) & (ret >= R) & (ret <= 0.08) & (tk >= 0.55) & (liq >= 5e5) & (t >= lo) & (t < hi)
     out = []; last = -10**12
     for i in np.where(m)[0]:
         if t[i] - last >= 360: out.append((int(t[i]), float(qv[i] / med[i]))); last = t[i]

@@ -26,3 +26,12 @@
 - The halal check is applied **at the time of buying**. Every live signal names the coin, and the user checks it before entering. Registry statuses stay PENDING_REVIEW until the user decides.
 - The user authorized starting Phase 4: execution engine, frozen acceptance criteria and randomized baselines. Phase 5 tests follow.
 - Daily morning market report added (06:41 Algiers).
+
+## 2026-12-17 — Engine clarifications (made before any result was viewed)
+- `account()` uses min notional = max(5 USDT, the pair's listed value). The current filters list 1 USDT for 37 pairs, but historical filters are unknown, so the conservative value is used, consistent with criteria §A.7.
+- Fixes that do not change any rule: a rolling-median memory fix (pandas instead of a 288-wide window copy), and a chunked bootstrap for large n.
+
+## 2026-12-17 — EXP-001 (H1) and EXP-002 (H2) rejected at dev (2023)
+- 20/20 configurations are negative after costs.
+- Gross edge: −0.18 % to +0.22 % per trade, against about 0.55 % round-trip costs.
+- Lesson for later hypotheses (it does not change the criteria): an intraday entry on this universe must have a gross expectancy well above about 0.6 % per trade to survive costs.
