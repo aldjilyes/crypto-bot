@@ -1,0 +1,14 @@
+# EXP-005 — H5 Volatility compression then expansion, 4h (pre-registered 2026-12-17, before any run)
+- 4h bars from 1h (UTC aligned). Range r = (h − l)/c.
+- **Compression:** mean r of bars i-20 .. i-1 ≤ its Q-quantile over bars i-140 .. i-1 (past only).
+- **Expansion at bar i:**
+  - c[i] > max high of bars i-20 .. i-1;
+  - r[i] ≥ 2 × mean r of bars i-20 .. i-1;
+  - c[i]/o[i] − 1 > 0.
+- Liquidity: 24h qv ≥ 1 M USDT. Cooldown 72 h per coin.
+- **Grid (4 configurations):**
+  - Q ∈ {10 %, 25 %}
+  - Exit ∈ {E3, E4}
+- **Selection:** as EXP-003, n ≥ 50.
+- **Ranking:** r[i] / mean r.
+- **Neighbours:** Q 5 % / 35 %; expansion multiple 1.5 / 3.

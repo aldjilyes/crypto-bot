@@ -1,0 +1,13 @@
+# EXP-004 — H4 Momentum continuation, daily (pre-registered 2026-12-17, before any run)
+- **Signal at the UTC day close d:**
+  - c[d] ≥ max high of days d-30 .. d-1 (a new 30-day high on the close);
+  - 7-day return c[d]/c[d-7] − 1 ≥ M;
+  - day qv ≥ 1 M USDT;
+  - day return ≤ 25 % (no blow-off day).
+  - Cooldown 7 days per coin.
+- **Grid (4 configurations):**
+  - M ∈ {20 %, 40 %}
+  - Exit ∈ {E3, E4} (as in EXP-003)
+- **Selection:** as EXP-003, n ≥ 50.
+- **Ranking:** 7-day return.
+- **Neighbours:** M ± 10 %; lookback 20 / 45 days.

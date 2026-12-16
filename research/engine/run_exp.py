@@ -2,7 +2,7 @@
 Usage: python3 research/engine/run_exp.py EXP-001 2023"""
 import json, os, sys, time, numpy as np, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import sim
-EXITS = {"E1": dict(stop_pct=0.04, tp_pct=0.06, max_hold_min=720), "E2": dict(stop_pct=0.04, arm_pct=0.03, trail_pct=0.04, max_hold_min=1440)}
+EXITS = {"E3": dict(stop_pct=0.06, tp_pct=0.15, max_hold_min=4320), "E4": dict(stop_pct=0.06, arm_pct=0.06, trail_pct=0.08, max_hold_min=4320), "E1": dict(stop_pct=0.04, tp_pct=0.06, max_hold_min=720), "E2": dict(stop_pct=0.04, arm_pct=0.03, trail_pct=0.04, max_hold_min=1440)}
 def ymin(y): return int(dt.datetime(y, 1, 1, tzinfo=dt.timezone.utc).timestamp() // 60)
 
 def h1_signals(S, V, R, lo, hi):
@@ -38,8 +38,65 @@ def h2_signals(S, W, M, lo, hi):
         if H["t"][i] - last >= 1440: out.append((int(H["t"][i]), float(H["qv"][i] / mq[i]))); last = H["t"][i]
     return out
 
+
+def agg(H, size):
+    """Aggregate hourly dict into `size`-hour bars aligned to UTC (only complete groups)."""
+    g = H["hour"] // size; u, idx, cnt = np.unique(g, return_index=True, return_counts=True)
+    last = np.r_[idx[1:] - 1, len(g) - 1]; keep = cnt == size
+    o = H["o"][idx]; c = H["c"][last]; h = np.maximum.reduceat(H["h"], idx); l = np.minimum.reduceat(H["l"], idx); q = np.add.reduceat(H["qv"], idx)
+    return dict(t=((u + 1) * size * 60)[keep], o=o[keep], h=h[keep], l=l[keep], c=c[keep], qv=q[keep], hour=(u * size)[keep], idx=np.arange(keep.sum()))
+
+def h3_signals(S, P, lo, hi):
+    H = to_hourly(S); n = len(H["t"]); out = []; last = -10**12
+    if n < 100: return out
+    from numpy.lib.stride_tricks import sliding_window_view as sw
+    hi72 = np.full(n, np.nan); hi72[72:] = sw(H["h"][:-1], 72).max(1)[: n - 72]
+    mq = np.full(n, np.nan); mq[24:] = sw(H["qv"][:-1], 24).mean(1)[: n - 24]
+    contig = np.zeros(n, bool); contig[72:] = (H["hour"][72:] - H["hour"][:-72]) == 72
+    brk = contig & (H["c"] > hi72) & (H["qv"] >= 2 * mq) & (mq * 24 >= 1e6)
+    for b in np.where(brk)[0]:
+        L = hi72[b]
+        for i in range(b + 1, min(b + 25, n)):
+            if H["l"][i] <= L * (1 + P) and L < H["c"][i] < L * 1.05:
+                t = int(H["t"][i])
+                if lo <= t < hi and t - last >= 4320: out.append((t, float(H["qv"][b] / mq[b]))); last = t
+                break
+    return out
+
+def h4_signals(S, M, lo, hi):
+    D = agg(to_hourly(S), 24); n = len(D["t"]); out = []; last = -10**12
+    if n < 40: return out
+    from numpy.lib.stride_tricks import sliding_window_view as sw
+    hi30 = np.full(n, np.nan); hi30[30:] = sw(D["h"][:-1], 30).max(1)[: n - 30]
+    contig = np.zeros(n, bool); contig[30:] = (D["hour"][30:] - D["hour"][:-30]) == 720
+    r7 = np.full(n, np.nan); r7[7:] = D["c"][7:] / D["c"][:-7] - 1; rd = D["c"] / D["o"] - 1
+    m = contig & (D["c"] >= hi30) & (r7 >= M) & (D["qv"] >= 1e6) & (rd <= 0.25) & (D["t"] >= lo) & (D["t"] < hi)
+    for i in np.where(m)[0]:
+        if D["t"][i] - last >= 10080: out.append((int(D["t"][i]), float(r7[i]))); last = D["t"][i]
+    return out
+
+def h5_signals(S, Q, lo, hi):
+    F = agg(to_hourly(S), 4); n = len(F["t"]); out = []; last = -10**12
+    if n < 170: return out
+    import pandas as pd
+    r = (F["h"] - F["l"]) / F["c"]; mr = pd.Series(r).shift(1).rolling(20).mean().values
+    qq = pd.Series(mr).rolling(120).quantile(Q).values
+    hh = pd.Series(F["h"]).shift(1).rolling(20).max().values
+    q6 = pd.Series(F["qv"]).rolling(6).sum().values
+    contig = np.zeros(n, bool); contig[140:] = (F["hour"][140:] - F["hour"][:-140]) == 560
+    m = contig & (mr <= qq) & (F["c"] > hh) & (r >= 2 * mr) & (F["c"] > F["o"]) & (q6 >= 1e6) & (F["t"] >= lo) & (F["t"] < hi)
+    for i in np.where(m)[0]:
+        if F["t"][i] - last >= 4320: out.append((int(F["t"][i]), float(r[i] / mr[i]))); last = F["t"][i]
+    return out
+
 GRIDS = {"EXP-001": [dict(V=V, R=R, E=E) for V in (5, 10, 20) for R in (0.005, 0.015) for E in ("E1", "E2")],
-         "EXP-002": [dict(W=W, M=M, E=E) for W in (0.06, 0.10) for M in (2, 4) for E in ("E1", "E2")]}
+         "EXP-002": [dict(W=W, M=M, E=E) for W in (0.06, 0.10) for M in (2, 4) for E in ("E1", "E2")],
+         "EXP-003": [dict(P=P, E=E) for P in (0.005, 0.015) for E in ("E3", "E4")],
+         "EXP-004": [dict(M4=M, E=E) for M in (0.20, 0.40) for E in ("E3", "E4")],
+         "EXP-005": [dict(Q=Q, E=E) for Q in (0.10, 0.25) for E in ("E3", "E4")]}
+SIG = {"EXP-001": lambda S, c, lo, hi: h1_signals(S, c["V"], c["R"], lo, hi), "EXP-002": lambda S, c, lo, hi: h2_signals(S, c["W"], c["M"], lo, hi),
+       "EXP-003": lambda S, c, lo, hi: h3_signals(S, c["P"], lo, hi), "EXP-004": lambda S, c, lo, hi: h4_signals(S, c["M4"], lo, hi),
+       "EXP-005": lambda S, c, lo, hi: h5_signals(S, c["Q"], lo, hi)}
 
 def eligible(U, s, m):
     u = U[s]; return u["start"] <= m < u["end"] and not any(a <= m < b for a, b in u["excl"])
@@ -54,7 +111,7 @@ def run(exp, year, cfgs=None, cost_mult=1.0, delay=sim.DELAY_MIN):
         for s in syms:
             if (s, key) not in sig_cache:
                 S = sim.Sym.get(s)
-                sig_cache[(s, key)] = h1_signals(S, cfg["V"], cfg["R"], lo, hi) if exp == "EXP-001" else h2_signals(S, cfg["W"], cfg["M"], lo, hi)
+                sig_cache[(s, key)] = SIG[exp](S, cfg, lo, hi)
             for m, rank in sig_cache[(s, key)]:
                 if not eligible(U, s, m): continue
                 tr = sim.simulate_exit(s, m, delay=delay, **EXITS[cfg["E"]])
@@ -67,6 +124,7 @@ def run(exp, year, cfgs=None, cost_mult=1.0, delay=sim.DELAY_MIN):
 def summarize(T, U, btc=None):
     r = [t["r"] for t in T]; M = sim.metrics(r)
     acc = sim.account([dict(t) for t in T], universe_info=U); acc.pop("curve")
+    a37 = sim.account([dict(t) for t in T], start=37.0, universe_info=U); a37.pop("curve"); M["account_37usdt"] = a37
     by_m = {}; by_c = {}
     for t in T:
         mo = time.strftime("%Y-%m", time.gmtime(t["entry_min"] * 60)); by_m.setdefault(mo, []).append(t["r"]); by_c.setdefault(t["sym"], []).append(t["r"])
@@ -87,5 +145,6 @@ if __name__ == "__main__":
         w = csv.writer(f); w.writerow(["cfg", "sym", "sig_min", "entry_min", "entry", "exit_min", "exit", "reason", "net_r", "slip"])
         for cfg, T in res.items():
             for t in T: w.writerow([cfg, t["sym"], t["sig_min"], t["entry_min"], t["entry"], t["exit_min"], t["exit"], t["reason"], round(t["r"], 6), t["slip"]])
-    for cfg, M in out.items(): print(cfg, "n", M["n"], "mean%", M.get("mean_pct"), "pf", M.get("pf"), "win", M.get("win_pct"), "acct", M.get("account_7usdt", {}).get("end"))
+    for cfg, M in out.items(): print(cfg, "n", M["n"], "mean%", M.get("mean_pct"), "pf", M.get("pf"), "win", M.get("win_pct"), "acct7", M.get("account_7usdt", {}).get("end"), "acct37", M.get("account_37usdt", {}).get("end"))
+    os.system(f"gzip -f {d}/results/trades_{year}.csv")
     print("seconds", round(time.time() - t0))
