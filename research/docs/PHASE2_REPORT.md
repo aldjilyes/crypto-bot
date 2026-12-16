@@ -81,8 +81,28 @@ No strategies, indicators or profitability tests were run, and no trading of any
   - `halal_registry/enrich_coingecko.py` runs in GitHub Actions on CoinGecko's public API, with a resumable cache in `coingecko_raw.json`.
   - Binance pairs are mapped to CoinGecko ids only through CoinGecko's own Binance ticker list. Coins are not matched by ticker guessing.
   - At the time of writing: **537 of 800 bases mapped**. The unmapped ones are mostly delisted; their facts must be collected manually.
-  - The run is in progress and is rate-limited by CoinGecko. The registry is rebuilt from the cache when the run completes; the statistics in this section will be updated then.
-- **Current statistics (before enrichment):** 800 PENDING_REVIEW; 49 with a review topic from ticker structure (leveraged tokens); 0 with CoinGecko facts yet.
+  - The run completed on 2026-12-16; the registry was rebuilt from its cache.
+- **Statistics after enrichment (2026-12-16 20:40 UTC):**
+  - 800 projects, all **PENDING_REVIEW**.
+  - 537 have CoinGecko facts. 263 are unmapped, mostly delisted; their facts must be collected manually.
+  - 342 have at least one review topic. Counts per topic (one project can have several):
+
+    | Review topic | Projects |
+    |---|---|
+    | Tokenized / real-world assets | 149 |
+    | Leveraged token | 49 |
+    | Yield / staking | 43 |
+    | Exchange token | 36 |
+    | Meme | 33 |
+    | Stablecoin | 26 |
+    | Derivatives / leverage | 21 |
+    | Fan token | 12 |
+    | Lending / borrowing | 11 |
+    | Gambling / prediction markets | 2 |
+    | Insurance | 1 |
+
+  - 243 projects have facts but no topic triggered. No topic is **not** an approval; they still need review.
+  - The topic patterns are broad. For example, 'real world asset' categories include tokenized stocks and also commodity and infrastructure projects.
 
 ## 5. Data availability matrix
 **File:** `data_coverage/coverage_matrix.csv`. One row per USDT pair with:
