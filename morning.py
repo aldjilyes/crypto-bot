@@ -13,7 +13,7 @@ for f, n in (("p7_state.json", "P7"), ("p8_state.json", "P8"), ("p9_state.json",
     except Exception: pass
 lines = [f"## حالة السوق — {time.strftime('%Y-%m-%d', time.gmtime())}",
  f"- BTC: {c[-1]:,.0f} | 24س {r1*100:+.1f}% | 3 أيام {r3*100:+.1f}% | 7 أيام {r7*100:+.1f}% | عن متوسط 30 يومًا {(c[-1]/ma30-1)*100:+.1f}%",
- f"- الحالة: **{regime}** — P9 تصبح «صفقة» فقط في الحالة الصاعدة.",
+ f"- الحالة: **{regime}** — لا توجد حاليًا أي قاعدة معتمدة؛ كل الإشارات مراقبة فقط.",
  f"- العملات السائلة (>2M$): {len(T)} — صاعدة {up} / هابطة {len(T)-up}",
  "- الأعلى: " + ", ".join(f"{x['symbol'][:-4]} {float(x['priceChangePercent']):+.0f}%" for x in s[-5:][::-1]),
  "- الأدنى: " + ", ".join(f"{x['symbol'][:-4]} {float(x['priceChangePercent']):+.0f}%" for x in s[:5]),
