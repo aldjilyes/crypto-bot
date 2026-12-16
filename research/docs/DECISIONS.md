@@ -35,3 +35,11 @@
 - 20/20 configurations are negative after costs.
 - Gross edge: −0.18 % to +0.22 % per trade, against about 0.55 % round-trip costs.
 - Lesson for later hypotheses (it does not change the criteria): an intraday entry on this universe must have a gross expectancy well above about 0.6 % per trade to survive costs.
+
+## 2026-12-17 — EXP-003 (H3), EXP-004 (H4), EXP-005 (H5) rejected at dev (2023)
+- All 12 configurations are negative after costs.
+- **Notable:** H3 (breakout, then pullback to the level; stop 6 %, target 15 %) has a **positive gross** mean of +0.42 % per trade over n = 8,456. Net it is −0.04 %, because round-trip costs are about 0.45 %.
+- H4 with M = 40 % has gross +0.24 % (n = 167), net −0.07 %.
+- A live spread snapshot (2026-12-17) shows median half-spreads well below the frozen slippage tiers: about 0.04 % vs 0.10 % for the 2–10 M tier, and 0.07 % vs 0.25 % for the 0.5–2 M tier. A forward spread log now runs hourly.
+- **Not done:** the criteria were not changed, and H3/H4 were not re-scored. A criteria-v2 cost model may be proposed after enough spread data, and would apply only to hypotheses registered afterwards. Any H3-derived hypothesis must treat 2023 as already seen.
+- The 37 USDT account track (user request) is reported next to 7 USDT. It does not change any gate.
