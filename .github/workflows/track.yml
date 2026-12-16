@@ -1,0 +1,29 @@
+name: trade-tracker
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  issues:
+    types: [opened, edited]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: track
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Track open trades
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 track.py
+      - name: Save state
+        run: |
+          git config user.name "scan-bot"
+          git config user.email "scan-bot@users.noreply.github.com"
+          git add track_state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "track $(date -u +%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
