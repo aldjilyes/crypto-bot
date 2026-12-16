@@ -19,3 +19,10 @@
 - dead6 is **unverified**: no reproducible code or logs exist.
 - Previous families are treated as contaminated on 2024–2026.
 - Development year for new hypotheses: 2023. Walk-forward on 2024 and 2025. 2026 is the holdout.
+
+## 2026-12-16 22:50 Algiers — Research universe vs halal check (user)
+- Strategy research and backtests use **all coins** in the historical universe, including delisted ones.
+- Excluded from research as unsuitable instruments, not as a Sharia judgement: Binance leveraged tokens (UP/DOWN/BULL/BEAR) and stablecoin/fiat pairs.
+- The halal check is applied **at the time of buying**. Every live signal names the coin, and the user checks it before entering. Registry statuses stay PENDING_REVIEW until the user decides.
+- The user authorized starting Phase 4: execution engine, frozen acceptance criteria and randomized baselines. Phase 5 tests follow.
+- Daily morning market report added (06:41 Algiers).
