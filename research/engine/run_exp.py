@@ -2,7 +2,7 @@
 Usage: python3 research/engine/run_exp.py EXP-001 2023"""
 import json, os, sys, time, numpy as np, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import sim
-EXITS = {"E3": dict(stop_pct=0.06, tp_pct=0.15, max_hold_min=4320), "E4": dict(stop_pct=0.06, arm_pct=0.06, trail_pct=0.08, max_hold_min=4320), "E1": dict(stop_pct=0.04, tp_pct=0.06, max_hold_min=720), "E2": dict(stop_pct=0.04, arm_pct=0.03, trail_pct=0.04, max_hold_min=1440)}
+EXITS = {"E5": dict(stop_pct=0.08, max_hold_min=1440), "E6": dict(stop_pct=0.08, arm_pct=0.05, trail_pct=0.03, max_hold_min=1440), "E3": dict(stop_pct=0.06, tp_pct=0.15, max_hold_min=4320), "E4": dict(stop_pct=0.06, arm_pct=0.06, trail_pct=0.08, max_hold_min=4320), "E1": dict(stop_pct=0.04, tp_pct=0.06, max_hold_min=720), "E2": dict(stop_pct=0.04, arm_pct=0.03, trail_pct=0.04, max_hold_min=1440)}
 def ymin(y): return int(dt.datetime(y, 1, 1, tzinfo=dt.timezone.utc).timestamp() // 60)
 
 def h1_signals(S, V, R, lo, hi):
@@ -89,14 +89,57 @@ def h5_signals(S, Q, lo, hi):
         if F["t"][i] - last >= 4320: out.append((int(F["t"][i]), float(r[i] / mr[i]))); last = F["t"][i]
     return out
 
+_BTC = None
+def btc_up(minute):
+    """BTC last closed daily close > mean of the 30 closes before it (known at `minute`)."""
+    global _BTC
+    if _BTC is None:
+        D = agg(to_hourly(sim.Sym("BTCUSDT")), 24); _BTC = (D["t"], D["c"])
+    t, c = _BTC; j = np.searchsorted(t, minute, side="right") - 1
+    return j >= 30 and c[j] > c[j - 30:j].mean()
+
+_CRASH = None
+def crash_counts(syms, U):
+    """hour -> number of eligible coins with r72 <= -30 % at that hour close."""
+    global _CRASH
+    if _CRASH is None:
+        from collections import Counter
+        cnt = Counter()
+        for s in syms:
+            H = to_hourly(sim.Sym(s)); c = H["c"]; hr = H["hour"]
+            pos = {h: k for k, h in enumerate(hr)}
+            for k in range(len(hr)):
+                j = pos.get(hr[k] - 72)
+                if j is not None and c[k] / c[j] - 1 <= -0.30 and eligible(U, s, int(H["t"][k])): cnt[int(H["t"][k])] += 1
+        _CRASH = cnt
+    return _CRASH
+
+def h7c_signals(S, lo, hi, counts):
+    H = to_hourly(S); n = len(H["t"]); out = []; last = -10**12
+    if n < 100: return out
+    pos = {h: k for k, h in enumerate(H["hour"])}
+    import pandas as pd
+    l72 = pd.Series(H["l"]).rolling(72).min().values; q24 = pd.Series(H["qv"]).rolling(24).sum().values
+    for k in range(72, n):
+        t = int(H["t"][k])
+        if not (lo <= t < hi) or counts.get(t, 0) < 10: continue
+        j = pos.get(H["hour"][k] - 72)
+        if j is None: continue
+        if H["c"][k] / H["c"][j] - 1 <= -0.30 and H["c"][k] / l72[k] - 1 >= 0.08 and H["c"][k] > H["o"][k] and q24[k] >= 5e5 and t - last >= 1440:
+            out.append((t, float(q24[k]))); last = t
+    return out
+
 GRIDS = {"EXP-001": [dict(V=V, R=R, E=E) for V in (5, 10, 20) for R in (0.005, 0.015) for E in ("E1", "E2")],
          "EXP-002": [dict(W=W, M=M, E=E) for W in (0.06, 0.10) for M in (2, 4) for E in ("E1", "E2")],
          "EXP-003": [dict(P=P, E=E) for P in (0.005, 0.015) for E in ("E3", "E4")],
          "EXP-004": [dict(M4=M, E=E) for M in (0.20, 0.40) for E in ("E3", "E4")],
-         "EXP-005": [dict(Q=Q, E=E) for Q in (0.10, 0.25) for E in ("E3", "E4")]}
+         "EXP-005": [dict(Q=Q, E=E) for Q in (0.10, 0.25) for E in ("E3", "E4")],
+         "EXP-006": [dict(F="H3", P=0.005, E="E3"), dict(F="H3", P=0.015, E="E3"), dict(F="H4", M4=0.40, E="E3")],
+         "EXP-007": [dict(E="E5"), dict(E="E6")]}
 SIG = {"EXP-001": lambda S, c, lo, hi: h1_signals(S, c["V"], c["R"], lo, hi), "EXP-002": lambda S, c, lo, hi: h2_signals(S, c["W"], c["M"], lo, hi),
        "EXP-003": lambda S, c, lo, hi: h3_signals(S, c["P"], lo, hi), "EXP-004": lambda S, c, lo, hi: h4_signals(S, c["M4"], lo, hi),
-       "EXP-005": lambda S, c, lo, hi: h5_signals(S, c["Q"], lo, hi)}
+       "EXP-005": lambda S, c, lo, hi: h5_signals(S, c["Q"], lo, hi),
+       "EXP-006": lambda S, c, lo, hi: [x for x in (h3_signals(S, c["P"], lo, hi) if c["F"] == "H3" else h4_signals(S, c["M4"], lo, hi)) if btc_up(x[0])]}
 
 def eligible(U, s, m):
     u = U[s]; return u["start"] <= m < u["end"] and not any(a <= m < b for a, b in u["excl"])
@@ -106,6 +149,8 @@ def run(exp, year, cfgs=None, cost_mult=1.0, delay=sim.DELAY_MIN):
     syms = [s for s in U if os.path.exists(f"{sim.BARS}/{s}_5m.npz")]
     cfgs = cfgs or GRIDS[exp]; res = {}
     sig_cache = {}
+    if exp == "EXP-007":
+        cnts = crash_counts(syms, U); SIG["EXP-007"] = lambda S, c, lo_, hi_: h7c_signals(S, lo_, hi_, cnts)
     for cfg in cfgs:
         key = tuple((k, v) for k, v in cfg.items() if k != "E"); T = []
         for s in syms:
