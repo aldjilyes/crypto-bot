@@ -64,3 +64,6 @@ Also recorded: chasing fast 15-minute rises is negative before costs (the move r
 Details are in research/experiments/TEAMB-*. TEAMB-06 (peer-cluster lead-lag) was positive gross in 2023/2024 but failed in 2025.
 
 ## 2026-12-17 09:10 — EXP-014 (TEAMB-06 strict) rejected: 2024 −0.18 %, 2025 −1.09 %.
+
+## 2026-12-17 11:15 — EXP-015 (H3 under v2 costs) rejected on the 2026 holdout (−0.70 %, PF 0.81)
+H3 is closed. Running count: 15 lead experiments plus 8 Team B; no approved intraday or short-term rule. EXP-010 (MA50 on BTC/ETH) stays on forward paper tracking.
