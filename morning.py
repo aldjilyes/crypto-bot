@@ -18,13 +18,48 @@ def ma50_lines():
         ma = sum(cc[-50:]) / 50; up = cc[-1] > ma
         out.append(f"- {s[:-4]}: إغلاق {cc[-1]:,.2f} | MA50 {ma:,.2f} ({(cc[-1]/ma-1)*100:+.1f}%) → {'شراء/احتفاظ (فوق المتوسط)' if up else 'نقد (تحت المتوسط)'}")
     return out
+
+def ta_lines():
+    """Daily classic technical scan (untested, manual analysis aid): daily trend, RSI, key levels."""
+    import re as _re
+    def ema(a, n):
+        k = 2 / (n + 1); e = a[0]
+        for x in a[1:]: e = x * k + e * (1 - k)
+        return e
+    def rsi(c, n=14):
+        u = d = 0.0
+        for i in range(1, n + 1): ch = c[i] - c[i - 1]; u += max(ch, 0); d += max(-ch, 0)
+        u /= n; d /= n
+        for i in range(n + 1, len(c)): ch = c[i] - c[i - 1]; u = (u * (n - 1) + max(ch, 0)) / n; d = (d * (n - 1) + max(-ch, 0)) / n
+        return 100 - 100 / (1 + u / (d + 1e-12))
+    ex = _re.compile(r"^(USDC|FDUSD|TUSD|USDP|EUR|AEUR|USD1|XUSD|BFUSD|PAXG|WBTC|WBETH|BNSOL|U)USDT$|(UP|DOWN|BULL|BEAR)USDT$|[A-Z]{2,}BUSDT$")
+    excl = set("GLMR MOVR RARE ICX SOPH HIFI BSW BAKE MBOX AT GNS HEI".split())
+    tk = sorted([x for x in T if not ex.search(x["symbol"]) and "USD" not in x["symbol"][:-4] and x["symbol"][:-4] not in excl and float(x["quoteVolume"]) > 4e6], key=lambda x: -float(x["quoteVolume"]))[:80]
+    up, oversold = [], []
+    for x in tk:
+        s = x["symbol"]
+        try: k = g(B + f"klines?symbol={s}&interval=1d&limit=90")[:-1]
+        except Exception: continue
+        if len(k) < 60: continue
+        c = [float(a[4]) for a in k]; h = [float(a[2]) for a in k]; l = [float(a[3]) for a in k]
+        e20, e50, r = ema(c, 20), ema(c, 50), rsi(c); hi30 = max(h[-30:]); lo3 = min(l[-3:]); last = c[-1]
+        if last > e20 > e50:
+            entry = max(e20, lo3 * 1.01); stop = min(e20, lo3) * 0.97
+            up.append((r, f"- {s[:-4]}: {last:.5g} | RSI {r:.0f} | دخول عند التصحيح {entry:.5g} | وقف {stop:.5g} | هدف {hi30:.5g} (قمة 30 يومًا)"))
+        elif r < 30 and c[-1] > c[-2]:
+            oversold.append((r, f"- {s[:-4]}: {last:.5g} | RSI {r:.0f} (تشبّع بيعي + يوم أخضر) | وقف تحت {min(l[-3:]):.5g} | هدف أول EMA20 {e20:.5g}"))
+    out = ["### التحليل الفني اليومي (يدوي، غير مثبت — الحلال يُفحص قبل الشراء)"]
+    out += ["**اتجاه صاعد (السعر > EMA20 > EMA50):**"] + ([u[1] for u in sorted(up)[:8]] or ["- لا توجد"])
+    out += ["**تصحيح/تشبّع بيعي (دخول سريع وخروج سريع):**"] + ([o[1] for o in sorted(oversold)[:6]] or ["- لا توجد"])
+    return out
+
 lines = [f"## حالة السوق — {time.strftime('%Y-%m-%d', time.gmtime())}",
  f"- BTC: {c[-1]:,.0f} | 24س {r1*100:+.1f}% | 3 أيام {r3*100:+.1f}% | 7 أيام {r7*100:+.1f}% | عن متوسط 30 يومًا {(c[-1]/ma30-1)*100:+.1f}%",
  f"- الحالة: **{regime}** — لا توجد حاليًا أي قاعدة معتمدة؛ كل الإشارات مراقبة فقط.",
  f"- العملات السائلة (>2M$): {len(T)} — صاعدة {up} / هابطة {len(T)-up}",
  "- الأعلى: " + ", ".join(f"{x['symbol'][:-4]} {float(x['priceChangePercent']):+.0f}%" for x in s[-5:][::-1]),
  "- الأدنى: " + ", ".join(f"{x['symbol'][:-4]} {float(x['priceChangePercent']):+.0f}%" for x in s[:5]),
- "### قاعدة MA50 للمتابعة الورقية (EXP-010، واعدة وغير معتمدة)"] + ma50_lines() + ["", "### المحافظ الورقية (قواعد غير مثبتة)"] + [f"- {n}: {v}" for n, v in p.items()] + [
+ "### قاعدة MA50 للمتابعة الورقية (EXP-010، واعدة وغير معتمدة)"] + ma50_lines() + [""] + ta_lines() + ["", "### المحافظ الورقية (قواعد غير مثبتة)"] + [f"- {n}: {v}" for n, v in p.items()] + [
  "", "تذكير: الحلال يُتحقق منه قبل الشراء. لا توجد أوامر تلقائية.", "@aldjilyes"]
 body = "\n".join(lines); title = f"☀️ تقرير الصباح {time.strftime('%Y-%m-%d', time.gmtime())}"; print(body)
 tok, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
