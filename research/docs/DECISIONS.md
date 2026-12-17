@@ -84,3 +84,5 @@ There are +5 % moves in 170–240 coins a day, but the indicator-based hit rate 
 ## 2026-12-17 17:45 — EXP-020 (the user's daily TA plan on active coins) rejected: negative in all 4 years for every rule and exit. The morning-report TA section is relabelled watch-only.
 
 ## 2026-12-17 18:35 — Pair search: 39,325 cells, none ≥ 46 % in all of 2024–2026. The best cell (EXP-021) failed the clean 2023 test (−0.51 %). Rejected.
+
+## 2026-12-17 18:40 — EXP-022 (support bounce / false breakdown with targets at resistance) rejected at dev: gross ~0, net −0.45..−0.54 %.
