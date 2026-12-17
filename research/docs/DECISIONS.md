@@ -86,3 +86,5 @@ There are +5 % moves in 170–240 coins a day, but the indicator-based hit rate 
 ## 2026-12-17 18:35 — Pair search: 39,325 cells, none ≥ 46 % in all of 2024–2026. The best cell (EXP-021) failed the clean 2023 test (−0.51 %). Rejected.
 
 ## 2026-12-17 18:40 — EXP-022 (support bounce / false breakdown with targets at resistance) rejected at dev: gross ~0, net −0.45..−0.54 %.
+
+## 2026-12-17 19:55 — Open-source strategies (freqtrade-strategies: ClucMay72018, BinHV45, Strategy002, hlhb), re-implemented with default params: all negative net in 2023. The ClucMay liquid-only follow-up (EXP-024) is negative in 2024 and 2025. Running the third-party strategy code directly was blocked by a safety check.

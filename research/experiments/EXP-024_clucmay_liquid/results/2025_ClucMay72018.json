@@ -1,0 +1,26 @@
+{
+ "ClucMay72018": {
+  "n": 6127,
+  "mean_pct": -0.525,
+  "median_pct": 0.697,
+  "win_pct": 76.0,
+  "avg_win_pct": 0.71,
+  "avg_loss_pct": -4.45,
+  "pf": 0.508,
+  "ci95_mean_pct": [
+   -0.584,
+   -0.467
+  ],
+  "max_consec_losses": 15,
+  "mean_ex_top5_pct": -0.526,
+  "gross_pct": -0.242,
+  "exit_mix": {
+   "roi": 4593,
+   "target": 0,
+   "stop": 1152,
+   "trail": 0,
+   "signal": 382,
+   "time": 0
+  }
+ }
+}
