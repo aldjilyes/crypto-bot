@@ -181,6 +181,24 @@ def h16_signals(S, F, lo, hi):
         out.append((t, -r)); last = t
     return out
 
+def h17_signals(S, B, lo, hi):
+    H = to_hourly(S); c = H["c"]; o = H["o"]; hr = H["hour"]; q = H["qv"]; n = len(c); out = []; last = -10**12
+    if n < 100: return out
+    pos = {h: k for k, h in enumerate(hr)}; q24 = np.convolve(q, np.ones(24), "full")[:n]; p = 4
+    while p < n:
+        j = pos.get(hr[p] - 4)
+        if j is not None and q24[p] >= 1e6 and c[p] / c[j] - 1 >= 0.15:
+            base = c[j]
+            for i in range(p + 1, n):
+                if hr[i] - hr[p] > 72: break
+                if c[i] <= base * (1 + B) and c[i] > o[i]:
+                    t = int(H["t"][i])
+                    if lo <= t < hi and t - last >= 4320: out.append((t, float(q24[i]))); last = t
+                    break
+            p = p + 72; continue
+        p += 1
+    return out
+
 GRIDS = {"EXP-001": [dict(V=V, R=R, E=E) for V in (5, 10, 20) for R in (0.005, 0.015) for E in ("E1", "E2")],
          "EXP-002": [dict(W=W, M=M, E=E) for W in (0.06, 0.10) for M in (2, 4) for E in ("E1", "E2")],
          "EXP-003": [dict(P=P, E=E) for P in (0.005, 0.015) for E in ("E3", "E4")],
@@ -191,6 +209,7 @@ GRIDS = {"EXP-001": [dict(V=V, R=R, E=E) for V in (5, 10, 20) for R in (0.005, 0
          "EXP-013": [dict(E="E10")],
          "EXP-015": [dict(P=0.005, E="E3")],
          "EXP-016-SEL": [dict(F=-0.003, E="E9")],
+         "EXP-017": [dict(B=B, E=E) for B in (0.0, 0.05) for E in ("E9", "E1")],
          "EXP-016": [dict(F=F, E=E) for F in (-0.001, -0.003) for E in ("E9", "E1")],
          "EXP-011": [dict(K=K, E=E) for K in (3, 6) for E in ("E7", "E8")],
          "EXP-012": [dict(K7=K, E=E) for K in (3, 6) for E in ("E9", "E2")]}
@@ -198,6 +217,7 @@ SIG = {"EXP-001": lambda S, c, lo, hi: h1_signals(S, c["V"], c["R"], lo, hi), "E
        "EXP-003": lambda S, c, lo, hi: h3_signals(S, c["P"], lo, hi), "EXP-004": lambda S, c, lo, hi: h4_signals(S, c["M4"], lo, hi),
        "EXP-005": lambda S, c, lo, hi: h5_signals(S, c["Q"], lo, hi),
        "EXP-016-SEL": lambda S, c, lo, hi: h16_signals(S, c["F"], lo, hi),
+       "EXP-017": lambda S, c, lo, hi: h17_signals(S, c["B"], lo, hi),
        "EXP-016": lambda S, c, lo, hi: h16_signals(S, c["F"], lo, hi),
        "EXP-015": lambda S, c, lo, hi: h3_signals(S, c["P"], lo, hi),
        "EXP-013": lambda S, c, lo, hi: h13_signals(S, lo, hi),
