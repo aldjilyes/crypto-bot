@@ -1,0 +1,26 @@
+{
+ "BinHV45": {
+  "n": 4436,
+  "mean_pct": -0.457,
+  "median_pct": 0.846,
+  "win_pct": 79.1,
+  "avg_win_pct": 0.86,
+  "avg_loss_pct": -5.46,
+  "pf": 0.599,
+  "ci95_mean_pct": [
+   -0.532,
+   -0.382
+  ],
+  "max_consec_losses": 5,
+  "mean_ex_top5_pct": -0.459,
+  "gross_pct": -0.054,
+  "exit_mix": {
+   "roi": 0,
+   "target": 3510,
+   "stop": 924,
+   "trail": 0,
+   "signal": 0,
+   "time": 2
+  }
+ }
+}

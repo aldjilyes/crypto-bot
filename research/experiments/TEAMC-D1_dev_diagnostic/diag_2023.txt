@@ -1,0 +1,28 @@
+== 4h_reclaim 1045 gross 0.14757689251368694
+  trend1200>0 {False: (519, np.float64(0.2), np.float64(-0.38)), True: (526, np.float64(0.09), np.float64(-0.34))}
+  trend480>0 {False: (621, np.float64(0.04), np.float64(-0.52)), True: (424, np.float64(0.3), np.float64(-0.12))}
+  btc_up30 {False: (509, np.float64(-0.35), np.float64(-0.9)), True: (536, np.float64(0.62), np.float64(0.16))}
+  btc72>0 {False: (737, np.float64(0.12), np.float64(-0.4)), True: (308, np.float64(0.21), np.float64(-0.25))}
+  vspike {'1-2': (303, np.float64(0.25), np.float64(-0.24)), '2-4': (271, np.float64(0.66), np.float64(0.16)), '<1': (282, np.float64(0.3), np.float64(-0.18)), '>4': (189, np.float64(-0.99), np.float64(-1.54))}
+  wick {'.3-.6': (405, np.float64(0.11), np.float64(-0.39)), '<.3': (517, np.float64(0.28), np.float64(-0.25)), '>.6': (123, np.float64(-0.26), np.float64(-0.72))}
+  d7 {'-15..-8': (330, np.float64(0.09), np.float64(-0.44)), '-25..-15': (470, np.float64(0.06), np.float64(-0.45)), '<-25%': (218, np.float64(0.44), np.float64(-0.0)), '>-8%': (27, np.float64(-0.02), np.float64(-0.58))}
+  qv24 {'10-50M': (295, np.float64(-0.47), np.float64(-0.81)), '2-10M': (399, np.float64(0.47), np.float64(0.0)), '<2M': (251, np.float64(0.46), np.float64(-0.4)), '>50M': (100, np.float64(-0.09), np.float64(-0.37))}
+  hour6 {0: (242, np.float64(-0.47), np.float64(-0.96)), 1: (191, np.float64(1.16), np.float64(0.66)), 2: (239, np.float64(-0.18), np.float64(-0.66)), 3: (373, np.float64(0.24), np.float64(-0.29))}
+  K {0: (700, np.float64(0.32), np.float64(-0.17)), 1: (234, np.float64(0.01), np.float64(-0.5)), 2: (66, np.float64(-0.87), np.float64(-1.46)), 3: (45, np.float64(-0.31), np.float64(-0.87))}
+  RR {0: (821, np.float64(0.12), np.float64(-0.38)), 1: (158, np.float64(0.29), np.float64(-0.24)), 2: (66, np.float64(0.2), np.float64(-0.35))}
+  stop {'3-5%': (317, np.float64(-0.08), np.float64(-0.54)), '<3%': (677, np.float64(0.2), np.float64(-0.33)), '>5%': (51, np.float64(0.86), np.float64(0.46))}
+  r24 {'-10..-3': (717, np.float64(-0.03), np.float64(-0.55)), '-3..3': (188, np.float64(0.18), np.float64(-0.34)), '<-10%': (140, np.float64(1.02), np.float64(0.6))}
+== 1d_reclaim 970 gross 0.7202953696748238
+  trend1200>0 {False: (761, np.float64(0.33), np.float64(-0.29)), True: (209, np.float64(2.14), np.float64(1.6))}
+  trend480>0 {False: (933, np.float64(0.76), np.float64(0.16)), True: (37, np.float64(-0.24), np.float64(-0.79))}
+  btc_up30 {False: (675, np.float64(0.02), np.float64(-0.58)), True: (295, np.float64(2.33), np.float64(1.72))}
+  btc72>0 {False: (837, np.float64(0.95), np.float64(0.36)), True: (133, np.float64(-0.74), np.float64(-1.36))}
+  vspike {'1-2': (197, np.float64(2.08), np.float64(1.46)), '2-4': (292, np.float64(0.94), np.float64(0.36)), '<1': (98, np.float64(1.45), np.float64(0.74)), '>4': (383, np.float64(-0.33), np.float64(-0.9))}
+  wick {'.3-.6': (406, np.float64(0.65), np.float64(0.05)), '<.3': (446, np.float64(0.48), np.float64(-0.13)), '>.6': (118, np.float64(1.88), np.float64(1.33))}
+  d7 {'-15..-8': (436, np.float64(0.61), np.float64(-0.0)), '-25..-15': (424, np.float64(0.78), np.float64(0.18)), '<-25%': (88, np.float64(1.05), np.float64(0.5)), '>-8%': (22, np.float64(0.41), np.float64(-0.16))}
+  qv24 {'10-50M': (150, np.float64(-0.39), np.float64(-0.73)), '2-10M': (388, np.float64(0.62), np.float64(0.15)), '<2M': (391, np.float64(1.51), np.float64(0.64)), '>50M': (41, np.float64(-1.77), np.float64(-2.04))}
+  hour6 {0: (292, np.float64(0.33), np.float64(-0.26)), 1: (171, np.float64(1.17), np.float64(0.55)), 2: (228, np.float64(1.36), np.float64(0.75)), 3: (279, np.float64(0.33), np.float64(-0.25))}
+  K {0: (777, np.float64(0.69), np.float64(0.1)), 1: (148, np.float64(1.07), np.float64(0.43)), 2: (36, np.float64(0.83), np.float64(0.19)), 3: (9, np.float64(-2.86), np.float64(-3.37))}
+  RR {0: (889, np.float64(0.59), np.float64(-0.01)), 1: (75, np.float64(1.85), np.float64(1.26)), 2: (6, np.float64(6.01), np.float64(5.46))}
+  stop {'3-5%': (403, np.float64(0.26), np.float64(-0.31)), '<3%': (460, np.float64(1.04), np.float64(0.39)), '>5%': (107, np.float64(1.06), np.float64(0.58))}
+  r24 {'-10..-3': (754, np.float64(0.47), np.float64(-0.14)), '-3..3': (87, np.float64(1.19), np.float64(0.57)), '<-10%': (129, np.float64(1.85), np.float64(1.34))}

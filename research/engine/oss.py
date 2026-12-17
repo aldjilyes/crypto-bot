@@ -70,7 +70,7 @@ if __name__ == "__main__":
         for nm in names:
             T = run_binhv45(S, lo, hi) if nm == "BinHV45" else run_strategy(nm, S, lo, hi)
             for tclose, e, x, why, tx in T:
-                if not R.eligible(U, s, int(tclose)) or S.qv24(int(tclose)) < 1e6: continue
+                if not R.eligible(U, s, int(tclose)) or S.qv24(int(tclose)) < float(os.environ.get("MINQV", "1e6")): continue
                 sl = sim.slip(S.qv24(int(tclose))); xs = sl * (2 if why in ("stop", "trail") else 1)
                 res[nm].append(dict(sym=s, r=x * (1 - xs) * (1 - sim.FEE) / (e * (1 + sl) * (1 + sim.FEE)) - 1, g=x / e - 1, why=why))
     summ = {}

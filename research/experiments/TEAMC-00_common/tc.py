@@ -162,17 +162,17 @@ def entry_rows(E, Wd, kind, N, sd=0.01, maxsweep=0.06, rc=0.0):
     ii = np.where(r >= 0)[0]; stoplow[ii] = lowcum[ii, r[ii]]
     return r, stoplow
 
-def resistance_above(phl, row, price, LB, buf=0.005):
+def resistance_above(phl, row, price, LB, buf=0.005, return_idx=False):
     """lowest confirmed pivot high (a <= row, m0 >= row - LB) above price*(1+buf); NaN if none."""
-    out = np.full(len(row), np.nan)
-    if phl is None or len(phl["g"]) == 0: return out
+    out = np.full(len(row), np.nan); oi = np.full(len(row), -1)
+    if phl is None or len(phl["g"]) == 0: return (out, oi) if return_idx else out
     order = np.argsort(phl["a"], kind="stable"); A = phl["a"][order]; V = phl["val"][order]; M0 = phl["m0"][order]
     for i, (rw, p) in enumerate(zip(row, price)):
         k = np.searchsorted(A, rw, "right")
         if k == 0: continue
         v = V[:k]; m = (M0[:k] >= rw - LB) & (v > p * (1 + buf))
-        if m.any(): out[i] = v[m].min()
-    return out
+        if m.any(): q = np.where(m)[0][np.argmin(v[m])]; out[i] = v[q]; oi[i] = order[q]
+    return (out, oi) if return_idx else out
 
 # ---------- simulation / reporting ----------
 def simulate(sigs, exit_fn=None):
@@ -228,7 +228,8 @@ def save(folder, tag, res, trades=None):
 DEF = dict(tf=1, w=3, B=0.03, tol=0.005, LB=720, tolK=0.01, K_min=0, RR_min=0, kind="touch", N=6, sd=0.01, maxsweep=0.06, rc=0.0,
            buf=0.005, smin=0.015, smax=0.08, target="res", rtf=1, rw=3, rr_min=2.0, tp_R=None, arm_R=None, trail=None, hold_h=72,
            qv_min=5e5, vspike=None, wick=None, btc_up=None, trend=None, r24_max=None, d7_max=None, d7_min=None, cooldown=24, max_age=None,
-           min_age=None, round_lvl=None)
+           min_age=None, round_lvl=None, vmax=None, qv_max=None, trend2=None, btc72_max=None,
+           bx=0.01, tolr=0.01, bstop=0.02, bo_r6_max=None, bo_r24_max=None, KR_min=None, width=None, rs=None, W=720, width_max=0.4, tfrac=0.5)
 
 def _key(cfg, fields):
     return json.dumps({k: cfg[k] for k in fields}, sort_keys=True)
@@ -237,7 +238,7 @@ LEVEL_FIELDS = ("tf", "w", "B", "tol", "LB", "tolK", "kind", "N", "sd", "maxswee
 def build_support(cfg, verbose=True):
     """All candidate signals 2023-01..2026-11 for the level/entry part of cfg, with features (cached)."""
     import pickle, hashlib
-    key = _key(cfg, LEVEL_FIELDS); fn = f"{C}/sup_{hashlib.md5(key.encode()).hexdigest()[:12]}.pkl"
+    key = "v2" + _key(cfg, LEVEL_FIELDS); fn = f"{C}/sup_{hashlib.md5(key.encode()).hexdigest()[:12]}.pkl"
     if os.path.exists(fn): return pickle.load(open(fn, "rb"))
     r0 = year_rows(2023)[0]; out = []; t0 = time.time(); B = btc()
     for j, s in enumerate(SYMS):
@@ -256,13 +257,15 @@ def build_support(cfg, verbose=True):
         if len(ii) == 0: continue
         X = context(d); c = d["c"][srow]
         phr = ph if (cfg["rtf"], cfg["rw"]) == (cfg["tf"], cfg["w"]) else level_set(d, cfg["rtf"], cfg["rw"], False)
-        R = resistance_above(phr, srow, c, cfg["LB"])
+        R, Ri = resistance_above(phr, srow, c, cfg["LB"], return_idx=True)
+        KRall = count_near(None, phr["val"], phr["g"], phr["val"], phr["g"], cfg["LB"] // cfg["rtf"], cfg["tolK"]) if len(phr["g"]) else np.zeros(0, int)
+        KR = np.where(Ri >= 0, KRall[np.clip(Ri, 0, max(len(KRall) - 1, 0))] if len(KRall) else -1, -1)
         t = E["t"][ii]; L = E["L"][ii]; stop = np.minimum(L, slow[ii]) * (1 - cfg["buf"])
         hh, ll, oo, cc = d["h"][t], d["l"][t], d["o"][t], d["c"][t]; rng = np.maximum(hh - ll, 1e-12)
         for k in range(len(ii)):
             sr = int(srow[k]); tk = int(t[k])
             out.append(dict(sym=s, row=sr, t=tk, L=float(L[k]), c=float(c[k]), stop_pct=float(1 - stop[k] / c[k]), R=float(R[k]),
-                            K=int(E["K"][ii[k]]), RR=int(E["RR"][ii[k]]), age=int(E["age"][ii[k]]),
+                            K=int(E["K"][ii[k]]), RR=int(E["RR"][ii[k]]), age=int(E["age"][ii[k]]), KR=int(KR[k]),
                             qv24=float(X["qv24"][sr]), vsp=float(d["qv"][tk] / X["qvm168"][tk - 1]) if tk > 0 and X["qvm168"][tk - 1] > 0 else np.nan,
                             wick=float((min(oo[k], cc[k]) - ll[k]) / rng[k]), r24=float(X["r24"][sr]), r6=float(X["r6"][sr]),
                             d7=float(c[k] / X["hi168"][sr] - 1), d24=float(c[k] / X["hi24"][sr] - 1),
@@ -283,6 +286,15 @@ def select(sigs, cfg):
         if not (cfg["smin"] <= sp <= cfg["smax"]): continue
         if s["qv24"] < cfg["qv_min"] or s["K"] < cfg["K_min"] or s["RR"] < cfg["RR_min"]: continue
         if cfg["vspike"] is not None and not (s["vsp"] >= cfg["vspike"]): continue
+        if cfg["vmax"] is not None and not (s["vsp"] < cfg["vmax"]): continue
+        if cfg["qv_max"] is not None and not (s["qv24"] < cfg["qv_max"]): continue
+        if cfg["trend2"] is not None and not (s[cfg["trend2"][0]] > cfg["trend2"][1]): continue
+        if cfg["btc72_max"] is not None and not (s["btc72"] <= cfg["btc72_max"]): continue
+        if cfg["rs"] and not (s["btc24"] <= -0.015 and s["r24"] > s["btc24"]): continue
+        if cfg["KR_min"] is not None and not (s.get("KR", -1) >= cfg["KR_min"]): continue
+        if cfg["width"] is not None and not (cfg["width"][0] <= s["R"] / s["L"] - 1 <= cfg["width"][1]): continue
+        if cfg["bo_r6_max"] is not None and not (s["bo_r6"] <= cfg["bo_r6_max"]): continue
+        if cfg["bo_r24_max"] is not None and not (s["bo_r24"] <= cfg["bo_r24_max"]): continue
         if cfg["wick"] is not None and not (s["wick"] >= cfg["wick"]): continue
         if cfg["btc_up"] is not None and s["btc_up"] != cfg["btc_up"]: continue
         if cfg["trend"] is not None and not (s[cfg["trend"][0]] > cfg["trend"][1]): continue
@@ -317,3 +329,123 @@ def run_configs(folder, cfgs, years, build=build_support):
     for y in years:
         save(folder, str(y), {k: v for k, v in res.items() if k.endswith(str(y))}, {k: v for k, v in trades.items() if k.endswith(str(y))})
     return res
+
+def write_result(folder, verdict):
+    import glob
+    rows = []
+    for f in sorted(glob.glob(f"{EXPD}/{folder}/results/20*.json")):
+        for k, M in json.load(open(f)).items():
+            name, y = k.split("|")
+            if M.get("n", 0) == 0: rows.append(f"| {y} | {name} | 0 |" + " – |" * 10); continue
+            rows.append(f"| {y} | {name} | {M['n']} | {M['gross_pct']} | {M['mean_pct']} | {M['win_pct']} | {M['pf']} | {M['avg_stop_pct']} | {M['avg_target_pct']} | "
+                        f"{M['mean_ex_top5_pct']} | {M['top_coin_share']} | {M['acct_7']['end']} ({M['acct_7']['trades']} tr) | {M['acct_37']['end']} |")
+    hdr = ("| year | config | n | gross % | net % | win % | PF | avg stop % | avg target % | mean ex-top5 % | top coin share of net | acct 7 end | acct 37 end |\n"
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
+    open(f"{EXPD}/{folder}/RESULT.md", "w").write(f"# {folder} — RESULT\n\n{verdict}\n\n" + hdr + "\n".join(rows) +
+        "\n\nAccount columns: sim.account, one position, whole balance, start 7 / 37 USDT. An end of ~4.7–5 means the balance fell below the 5 USDT min notional and trading stopped.\n")
+def log(row):
+    open(f"{EXPD}/TEAMC-00_log.md", "a").write(row + "\n")
+
+# ---------- resistance breakout events ----------
+BO_FIELDS = ("tf", "w", "B", "bx", "LB", "tolK", "kind", "N", "tolr", "buf", "bstop", "rtf", "rw")
+def build_breakout(cfg, verbose=True):
+    """Resistance = pivot high H (tf, w) that was rejected: a low <= H(1-B) occurs before any high > H.
+    Breakout = first hourly close > H(1+bx) after the rejection, after confirmation, within LB h of the pivot.
+    kind 'bo'    : signal at the breakout close; stop = H(1-bstop).
+    kind 'retest': first row r in (b, b+N] with low <= H(1+tolr) and close > H, no close < H(1-buf) in (b, r]; stop = min(H, retest low)(1-buf).
+    kind 'retest_hold': as retest, but the signal is the first later close (within N of b) above the retest bar's high."""
+    import pickle, hashlib
+    key = "BO" + _key(cfg, BO_FIELDS); fn = f"{C}/bo_{hashlib.md5(key.encode()).hexdigest()[:12]}.pkl"
+    if os.path.exists(fn): return pickle.load(open(fn, "rb"))
+    r0 = year_rows(2023)[0]; out = []; t0 = time.time(); Bt = btc(); N = cfg["N"]
+    for j, s in enumerate(SYMS):
+        d = coin(j)
+        if np.isnan(d["c"][r0:]).all(): continue
+        ph = level_set(d, cfg["tf"], cfg["w"], False)
+        if len(ph["g"]) == 0: continue
+        lo = np.where(np.isnan(d["l"]), np.inf, d["l"]); nh = np.where(np.isnan(d["h"]), np.inf, -d["h"]); nc = np.where(np.isnan(d["c"]), np.inf, -d["c"])
+        STl, STh, STc = MinST(lo), MinST(nh), MinST(nc)
+        H = ph["val"]; m0 = ph["m0"]; a = ph["a"]; lim = np.minimum(m0 + cfg["LB"], NH); ok = m0 < NH - 2
+        mb = STl.first_le(np.minimum(m0, NH - 1), H * (1 - cfg["B"]), lim); ok &= mb >= 0; mbs = np.where(ok, mb, m0)
+        ok &= -STh.range_min(np.minimum(m0, NH - 1), np.minimum(mbs + 1, NH)) <= H
+        b = STc.first_le(np.minimum(mbs + 1, NH - 1), -H * (1 + cfg["bx"]), lim); ok &= (b >= 0) & (b >= a)
+        idx = np.where(ok)[0]; idx = idx[b[idx] >= r0 - N - 1]
+        if len(idx) == 0: continue
+        K = count_near(None, H[idx], ph["g"][idx], H, ph["g"], cfg["LB"] // cfg["tf"], cfg["tolK"])
+        Hv = H[idx]; bb = b[idx]; Wd = windows(d, bb, N); n = len(idx)
+        o_, h_, l_, c_ = Wd["o"], Wd["h"], Wd["l"], Wd["c"]
+        if cfg["kind"] == "bo":
+            r = np.zeros(n, int); slow = Hv * (1 - cfg["bstop"]) / (1 - cfg["buf"])
+        else:
+            closebad = np.fmin.accumulate(np.where(np.isnan(c_), np.inf, c_), 1) < Hv[:, None] * (1 - cfg["buf"])
+            cond = (l_ <= Hv[:, None] * (1 + cfg["tolr"])) & (c_ > Hv[:, None]) & ~closebad; cond[:, 0] = False
+            has = cond.any(1); rt = np.where(has, cond.argmax(1), -1); r = rt.copy()
+            if cfg["kind"] == "retest_hold":
+                r = np.full(n, -1)
+                for i in np.where(has)[0]:
+                    k = rt[i]; hi = h_[i, k]
+                    for q in range(k + 1, N + 1):
+                        if np.isnan(c_[i, q]) or c_[i, q] < Hv[i] * (1 - cfg["buf"]): break
+                        if c_[i, q] > hi: r[i] = q; break
+            lowcum = np.fmin.accumulate(np.where(np.isnan(l_), np.inf, l_), 1)
+            slow = np.where(rt >= 0, lowcum[np.arange(n), np.clip(r, 0, N)], np.nan)
+            slow = np.where(rt >= 0, np.minimum(Hv, np.where(np.isnan(slow), Hv, slow)), np.nan)
+            # use the low from the retest bar onward
+            rl = np.array([np.nanmin(l_[i, rt[i]:r[i] + 1]) if r[i] >= 0 else np.nan for i in range(n)])
+            slow = np.minimum(Hv, rl)
+        ii = np.where(r >= 0)[0]
+        if len(ii) == 0: continue
+        srow = bb[ii] + r[ii]; okr = (srow >= r0) & (srow < NH); ii, srow = ii[okr], srow[okr]
+        if len(ii) == 0: continue
+        X = context(d); c = d["c"][srow]
+        phr = ph if (cfg["rtf"], cfg["rw"]) == (cfg["tf"], cfg["w"]) else level_set(d, cfg["rtf"], cfg["rw"], False)
+        R = resistance_above(phr, srow, c, cfg["LB"])
+        stop = slow[ii] * (1 - cfg["buf"])
+        for k in range(len(ii)):
+            sr = int(srow[k]); bk = int(bb[ii[k]])
+            out.append(dict(sym=s, row=sr, t=bk, L=float(Hv[ii[k]]), c=float(c[k]), stop_pct=float(1 - stop[k] / c[k]), R=float(R[k]),
+                            K=int(K[ii[k]]), RR=0, age=int(bk - m0[idx[ii[k]]]), qv24=float(X["qv24"][sr]),
+                            vsp=float(d["qv"][bk] / X["qvm168"][bk - 1]) if X["qvm168"][bk - 1] > 0 else np.nan,
+                            wick=float((d["c"][bk] - d["o"][bk]) / max(d["h"][bk] - d["l"][bk], 1e-12)),
+                            r24=float(X["r24"][sr]), r6=float(X["r6"][sr]), bo_r6=float(X["r6"][bk]), bo_r24=float(X["r24"][bk]),
+                            d7=float(c[k] / X["hi168"][sr] - 1), d24=float(c[k] / X["hi24"][sr] - 1),
+                            tr480=float(c[k] / X["sma480"][sr] - 1), tr1200=float(c[k] / X["sma1200"][sr] - 1), tr200=float(c[k] / X["sma200"][sr] - 1),
+                            atr=float(X["atr24"][sr] / c[k]), btc_up=bool(Bt["up30"][sr]), btc72=float(Bt["r72"][sr]), btc24=float(Bt["r24"][sr]), hour=int((sr + 1) % 24)))
+        if verbose and j % 100 == 0: print("  built", j, s, len(out), round(time.time() - t0), flush=True)
+    pickle.dump(out, open(fn, "wb")); return out
+
+# ---------- range-low spring (Wyckoff) ----------
+def build_range_spring(cfg, verbose=True):
+    """Range = prior window [t-W, t-24) of hourly bars. L = lowest low in it, Hr = highest high in it.
+    Sideways: Hr/L - 1 <= width_max and the low L was set >= 72 h before t.
+    Spring: at hourly bar t, low < L(1-sd) (sweep, not below L(1-maxsweep)) and close > L (same-bar reclaim).
+    Stop = sweep low × (1-buf). Target: L + frac × (Hr − L). Fields compatible with select()."""
+    import pickle, hashlib
+    key = "RS" + json.dumps({k: cfg[k] for k in ("W", "width_max", "sd", "maxsweep", "buf", "tfrac")}, sort_keys=True)
+    fn = f"{C}/rs_{hashlib.md5(key.encode()).hexdigest()[:12]}.pkl"
+    if os.path.exists(fn): return pickle.load(open(fn, "rb"))
+    from numpy.lib.stride_tricks import sliding_window_view as sw
+    r0 = year_rows(2023)[0]; out = []; Bt = btc(); W = cfg["W"]
+    for j, s in enumerate(SYMS):
+        d = coin(j)
+        if np.isnan(d["c"][r0:]).all(): continue
+        l = np.where(np.isnan(d["l"]), np.inf, d["l"]); h = np.where(np.isnan(d["h"]), -np.inf, d["h"]); n = NH
+        span = W - 24
+        Lw = np.full(n, np.nan); Hw = np.full(n, np.nan); Lage = np.full(n, -1)
+        V = sw(l, span); Lw[W:] = V.min(1)[:n - W]; Lage[W:] = (span - 1 - V.argmin(1))[:n - W] + 24   # bars ago at row t
+        Hw[W:] = sw(h, span).max(1)[:n - W]
+        ok = np.isfinite(Lw) & np.isfinite(Hw) & (Hw / Lw - 1 <= cfg["width_max"]) & (Lage >= 72)
+        ok &= (d["l"] < Lw * (1 - cfg["sd"])) & (d["l"] >= Lw * (1 - cfg["maxsweep"])) & (d["c"] > Lw)
+        ok[:max(r0, W)] = False; rows = np.where(ok)[0]
+        if len(rows) == 0: continue
+        X = context(d)
+        for sr in rows:
+            c = d["c"][sr]; L = Lw[sr]; stop = d["l"][sr] * (1 - cfg["buf"]); tgt = L + cfg["tfrac"] * (Hw[sr] - L)
+            out.append(dict(sym=s, row=int(sr), t=int(sr), L=float(L), c=float(c), stop_pct=float(1 - stop / c), R=float(tgt / 0.995),
+                            K=0, RR=0, KR=0, age=int(Lage[sr]), qv24=float(X["qv24"][sr]),
+                            vsp=float(d["qv"][sr] / X["qvm168"][sr - 1]) if X["qvm168"][sr - 1] > 0 else np.nan,
+                            wick=float((min(d["o"][sr], c) - d["l"][sr]) / max(d["h"][sr] - d["l"][sr], 1e-12)), r24=float(X["r24"][sr]), r6=float(X["r6"][sr]),
+                            d7=float(c / X["hi168"][sr] - 1), d24=float(c / X["hi24"][sr] - 1), tr480=float(c / X["sma480"][sr] - 1),
+                            tr1200=float(c / X["sma1200"][sr] - 1), tr200=float(c / X["sma200"][sr] - 1), atr=float(X["atr24"][sr] / c),
+                            btc_up=bool(Bt["up30"][sr]), btc72=float(Bt["r72"][sr]), btc24=float(Bt["r24"][sr]), hour=int((sr + 1) % 24)))
+    pickle.dump(out, open(fn, "wb")); return out

@@ -1,0 +1,26 @@
+{
+ "hlhb": {
+  "n": 3512,
+  "mean_pct": -0.564,
+  "median_pct": 0.204,
+  "win_pct": 53.5,
+  "avg_win_pct": 2.28,
+  "avg_loss_pct": -3.83,
+  "pf": 0.683,
+  "ci95_mean_pct": [
+   -0.733,
+   -0.398
+  ],
+  "max_consec_losses": 10,
+  "mean_ex_top5_pct": -0.623,
+  "gross_pct": -0.003,
+  "exit_mix": {
+   "roi": 237,
+   "target": 0,
+   "stop": 8,
+   "trail": 2573,
+   "signal": 478,
+   "time": 216
+  }
+ }
+}

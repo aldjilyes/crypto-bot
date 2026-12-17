@@ -1,0 +1,50 @@
+{
+ "ClucMay72018": {
+  "n": 11738,
+  "mean_pct": -0.199,
+  "median_pct": 0.597,
+  "win_pct": 79.0,
+  "avg_win_pct": 0.63,
+  "avg_loss_pct": -3.3,
+  "pf": 0.713,
+  "ci95_mean_pct": [
+   -0.234,
+   -0.165
+  ],
+  "max_consec_losses": 6,
+  "mean_ex_top5_pct": -0.2,
+  "gross_pct": 0.18,
+  "exit_mix": {
+   "roi": 9094,
+   "target": 0,
+   "stop": 1229,
+   "trail": 0,
+   "signal": 1415,
+   "time": 0
+  }
+ },
+ "Strategy002": {
+  "n": 6657,
+  "mean_pct": -0.339,
+  "median_pct": 0.295,
+  "win_pct": 60.6,
+  "avg_win_pct": 0.68,
+  "avg_loss_pct": -1.92,
+  "pf": 0.551,
+  "ci95_mean_pct": [
+   -0.386,
+   -0.291
+  ],
+  "max_consec_losses": 10,
+  "mean_ex_top5_pct": -0.343,
+  "gross_pct": 0.133,
+  "exit_mix": {
+   "roi": 3609,
+   "target": 0,
+   "stop": 104,
+   "trail": 0,
+   "signal": 2944,
+   "time": 0
+  }
+ }
+}
