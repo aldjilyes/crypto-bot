@@ -49,3 +49,7 @@
 - EXP-007: the crash-day bounce is concentrated in 3–4 days. A one-position trader taking the first signal of each day: 2024 +5.05 % (n 10), 2025 −3.24 % (n 15). It is no longer called proven.
 - Live scanner: crash-day alerts relabelled "⚠️ يوم انهيار / مراقبة" instead of "صفقة".
 - **Status after 7 experiments (51 configurations): no rule passes. No strategy is approved.**
+
+## 2026-12-17 01:30 — Strategy direction changed: intraday → trend/allocation (user asked to change the whole strategy)
+- EXP-008 (altcoin trend following) and EXP-009 (weekly momentum rotation) are rejected.
+- EXP-010: an MA50 trend filter on BTC and on ETH is positive in 2023, 2024, 2025 **and** in the 2026 holdout, which was opened once after the freeze commit. It is **not approved**: there are too few trades for statistical gates. Forward paper tracking starts; its state is in the morning report.
