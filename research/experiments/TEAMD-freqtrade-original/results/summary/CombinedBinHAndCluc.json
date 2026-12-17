@@ -1,0 +1,97 @@
+{
+ "strategy": "CombinedBinHAndCluc",
+ "loaded": true,
+ "timeframe": "5m",
+ "stoploss": -0.05,
+ "minimal_roi": {
+  "0": 0.05
+ },
+ "trailing": [
+  false,
+  null,
+  0.0,
+  false
+ ],
+ "use_exit_signal": true,
+ "exit_profit_only": true,
+ "ignore_roi_if_entry_signal": false,
+ "startup_candle_count": 0,
+ "custom_stoploss": false,
+ "custom_exit": false,
+ "confirm_trade_entry": false,
+ "path": "fast",
+ "pair_errors": {},
+ "n_pairs_ok": 149,
+ "n_entry_signals": 37790,
+ "n_excluded_universe_flags": 33,
+ "years": {
+  "2023": {
+   "n": 8515,
+   "gross_mean_pct": 0.642,
+   "net_mean_pct": 0.263,
+   "win_pct": 70.2,
+   "pf": 1.244,
+   "max_consec_losses": 30,
+   "acct_end": 4.876,
+   "acct_trades": 490,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 6110,
+    "stop": 1673,
+    "roi": 732
+   }
+  },
+  "2024": {
+   "n": 9414,
+   "gross_mean_pct": 0.427,
+   "net_mean_pct": 0.067,
+   "win_pct": 67.7,
+   "pf": 1.045,
+   "max_consec_losses": 133,
+   "acct_end": 4.91,
+   "acct_trades": 123,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 5795,
+    "stop": 2560,
+    "roi": 1059
+   }
+  },
+  "2025": {
+   "n": 6678,
+   "gross_mean_pct": 0.095,
+   "net_mean_pct": -0.335,
+   "win_pct": 62.3,
+   "pf": 0.791,
+   "max_consec_losses": 157,
+   "acct_end": 4.949,
+   "acct_trades": 77,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 4155,
+    "stop": 1940,
+    "roi": 582,
+    "force_exit": 1
+   }
+  },
+  "2026": {
+   "n": 4639,
+   "gross_mean_pct": 0.552,
+   "net_mean_pct": -0.079,
+   "win_pct": 62.9,
+   "pf": 0.934,
+   "max_consec_losses": 56,
+   "acct_end": 4.914,
+   "acct_trades": 22,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 3282,
+    "stop": 928,
+    "roi": 428,
+    "force_exit": 1
+   }
+  },
+  "pass": false
+ },
+ "seconds": 47.5
+}

@@ -1,0 +1,104 @@
+{
+ "strategy": "Diamond",
+ "loaded": true,
+ "timeframe": "5m",
+ "stoploss": -0.271,
+ "minimal_roi": {
+  "0": 0.242,
+  "13": 0.044,
+  "51": 0.02,
+  "170": 0
+ },
+ "trailing": [
+  true,
+  0.011,
+  0.054,
+  false
+ ],
+ "use_exit_signal": true,
+ "exit_profit_only": false,
+ "ignore_roi_if_entry_signal": false,
+ "startup_candle_count": 0,
+ "custom_stoploss": false,
+ "custom_exit": false,
+ "confirm_trade_entry": false,
+ "path": "fast",
+ "pair_errors": {},
+ "n_pairs_ok": 149,
+ "n_entry_signals": 1121310,
+ "n_excluded_universe_flags": 31,
+ "years": {
+  "2023": {
+   "n": 14968,
+   "gross_mean_pct": 0.248,
+   "net_mean_pct": -0.379,
+   "win_pct": 26.3,
+   "pf": 0.402,
+   "max_consec_losses": 74,
+   "acct_end": 4.466,
+   "acct_trades": 125,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "roi": 14708,
+    "trail": 222,
+    "stop": 20,
+    "exit_signal": 18
+   }
+  },
+  "2024": {
+   "n": 7213,
+   "gross_mean_pct": 0.098,
+   "net_mean_pct": -0.407,
+   "win_pct": 30.6,
+   "pf": 0.415,
+   "max_consec_losses": 32,
+   "acct_end": 4.191,
+   "acct_trades": 75,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "roi": 7056,
+    "trail": 133,
+    "exit_signal": 17,
+    "stop": 5,
+    "force_exit": 2
+   }
+  },
+  "2025": {
+   "n": 11290,
+   "gross_mean_pct": -0.104,
+   "net_mean_pct": -0.75,
+   "win_pct": 27.6,
+   "pf": 0.274,
+   "max_consec_losses": 40,
+   "acct_end": 3.645,
+   "acct_trades": 27,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "roi": 10938,
+    "trail": 286,
+    "stop": 58,
+    "exit_signal": 8
+   }
+  },
+  "2026": {
+   "n": 16573,
+   "gross_mean_pct": 0.009,
+   "net_mean_pct": -0.837,
+   "win_pct": 23.5,
+   "pf": 0.247,
+   "max_consec_losses": 62,
+   "acct_end": 4.408,
+   "acct_trades": 38,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "roi": 15959,
+    "trail": 434,
+    "force_exit": 83,
+    "stop": 73,
+    "exit_signal": 24
+   }
+  },
+  "pass": false
+ },
+ "seconds": 43.1
+}

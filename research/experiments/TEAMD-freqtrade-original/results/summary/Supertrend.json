@@ -1,0 +1,105 @@
+{
+ "strategy": "Supertrend",
+ "loaded": true,
+ "timeframe": "1h",
+ "stoploss": -0.265,
+ "minimal_roi": {
+  "0": 0.087,
+  "372": 0.058,
+  "861": 0.029,
+  "2221": 0
+ },
+ "trailing": [
+  true,
+  0.05,
+  0.144,
+  false
+ ],
+ "use_exit_signal": true,
+ "exit_profit_only": false,
+ "ignore_roi_if_entry_signal": false,
+ "startup_candle_count": 199,
+ "custom_stoploss": false,
+ "custom_exit": false,
+ "confirm_trade_entry": false,
+ "path": "fast",
+ "pair_errors": {},
+ "n_pairs_ok": 149,
+ "n_entry_signals": 887156,
+ "n_excluded_universe_flags": 8,
+ "years": {
+  "2023": {
+   "n": 19455,
+   "gross_mean_pct": 0.415,
+   "net_mean_pct": -0.001,
+   "win_pct": 53.0,
+   "pf": 1.0,
+   "max_consec_losses": 37,
+   "acct_end": 4.713,
+   "acct_trades": 45,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "roi": 13464,
+    "exit_signal": 5106,
+    "trail": 879,
+    "stop": 6
+   }
+  },
+  "2024": {
+   "n": 18594,
+   "gross_mean_pct": 0.219,
+   "net_mean_pct": -0.163,
+   "win_pct": 54.5,
+   "pf": 0.933,
+   "max_consec_losses": 31,
+   "acct_end": 4.98,
+   "acct_trades": 3,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "roi": 13300,
+    "exit_signal": 4723,
+    "trail": 564,
+    "force_exit": 5,
+    "stop": 2
+   }
+  },
+  "2025": {
+   "n": 14817,
+   "gross_mean_pct": -0.402,
+   "net_mean_pct": -0.869,
+   "win_pct": 48.0,
+   "pf": 0.7,
+   "max_consec_losses": 62,
+   "acct_end": 4.833,
+   "acct_trades": 23,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "roi": 9395,
+    "exit_signal": 4929,
+    "trail": 481,
+    "stop": 8,
+    "force_exit": 4
+   }
+  },
+  "2026": {
+   "n": 12185,
+   "gross_mean_pct": -0.26,
+   "net_mean_pct": -0.935,
+   "win_pct": 45.7,
+   "pf": 0.673,
+   "max_consec_losses": 37,
+   "acct_end": 4.849,
+   "acct_trades": 41,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "roi": 7646,
+    "exit_signal": 4016,
+    "trail": 487,
+    "force_exit": 27,
+    "stop": 9
+   }
+  },
+  "pass": false
+ },
+ "seconds": 58.1
+}

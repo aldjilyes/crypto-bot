@@ -7,3 +7,47 @@
 19:11:25 BbandRsi: loaded=True  2023:4731/0.959/1.327 2024:5033/-0.652/0.86 2025:4771/-0.838/0.813 2026:3411/-1.361/0.693 pass=False t=35.4s errs=0
 19:12:09 BreakEven: loaded=True   pass=None t=42.5s errs=0
 19:12:28 BinHV27: loaded=True  2023:29772/-0.197/0.747 2024:29517/-0.364/0.648 2025:28852/-0.561/0.563 2026:27129/-0.628/0.345 pass=False t=64.0s errs=0
+19:12:49 CMCWinner: loaded=True  2023:15038/-0.501/0.268 2024:16710/-0.549/0.392 2025:16889/-0.705/0.24 2026:12474/-0.706/0.154 pass=False t=38.8s errs=0
+19:13:20 ClucMay72018: loaded=True  2023:5896/-0.179/0.778 2024:6595/-0.363/0.647 2025:4035/-0.813/0.4 2026:2713/-0.333/0.587 pass=False t=50.7s errs=0
+19:13:54 CofiBitStrategy: loaded=True  2023:120641/-0.418/0.187 2024:126281/-0.381/0.267 2025:124035/-0.503/0.17 2026:114246/-0.722/0.071 pass=False t=64.4s errs=0
+19:14:08 CombinedBinHAndCluc: loaded=True  2023:8515/0.263/1.244 2024:9414/0.067/1.045 2025:6678/-0.335/0.791 2026:4639/-0.079/0.934 pass=False t=47.5s errs=0
+19:14:23 CustomStoplossWithPSAR: loaded=True   pass=None t=27.6s errs=149
+19:14:52 Diamond: loaded=True  2023:14968/-0.379/0.402 2024:7213/-0.407/0.415 2025:11290/-0.75/0.274 2026:16573/-0.837/0.247 pass=False t=43.1s errs=0
+19:14:55 FixedRiskRewardLoss: loaded=False load: AttributeError: 'FixedRiskRewardLoss' object has no attribute 'timeframe'  pass=None t=Nones errs=0
+19:15:28 Freqtrade_backtest_validation_freqtrade1: loaded=True  2023:25930/-0.037/0.978 2024:24435/-0.074/0.961 2025:22344/-0.721/0.649 2026:19319/-0.897/0.54 pass=False t=32.8s errs=0
+19:15:31 GodStra: loaded=False load: OperationalException: Impossible to load Strategy 'GodStra'. This class does not exist or contains Python code errors.  pass=None t=Nones errs=0
+19:15:33 Heracles: loaded=False load: OperationalException: Impossible to load Strategy 'Heracles'. This class does not exist or contains Python code errors.  pass=None t=Nones errs=0
+19:15:35 EMASkipPump: loaded=True  2023:207031/-0.376/0.495 2024:207241/-0.343/0.603 2025:184938/-0.505/0.442 2026:152439/-0.679/0.266 pass=False t=71.4s errs=0
+19:16:02 HourBasedStrategy: loaded=True  2023:30643/-0.042/0.982 2024:35169/-0.504/0.821 2025:28982/-0.99/0.666 2026:20497/-1.209/0.586 pass=False t=28.4s errs=0
+19:16:33 InformativeSample: loaded=True  2023:71139/-0.249/0.8 2024:87869/-0.396/0.707 2025:68475/-0.581/0.599 2026:43191/-0.81/0.478 pass=False t=56.5s errs=0
+19:16:47 MACDStrategy: loaded=True  2023:24915/0.113/1.142 2024:26849/-0.173/0.847 2025:18791/-0.871/0.494 2026:13015/-0.77/0.472 pass=False t=44.0s errs=0
+  BTC/USDT	  ETH/USDT	  XRP/USDT	  SOL/USDT	  BNB/USDT	  ARB/USDT	  DOGE/USDT	  MATIC/USDT	  LTC/USDT	  AVAX/USDT	  APT/USDT	  OP/USDT	  LINK/USDT	  ADA/USDT	  CFX/USDT	  SUI/USDT	  FTM/USDT	  FIL/USDT	  GALA/USDT	  DYDX/USDT	  DOT/USDT	  INJ/USDT	  ID/USDT	  LDO/USDT	  NEAR/USDT	  TRX/USDT	  RNDR/USDT	  FET/USDT	  BCH/USDT	  RUNE/USDT	  ATOM/USDT	  EDU/USDT	  MASK/USDT	  STX/USDT	  AGIX/USDT	  MAGIC/USDT	  SAND/USDT	  APE/USDT	  USTC/USDT	  ETC/USDT	  HOOK/USDT	  GRT/USDT	  TRB/USDT	  GMT/USDT	  ICP/USDT	  GAS/USDT	  LINA/USDT	  LQTY/USDT	  LOOM/USDT	  SNX/USDT	  MINA/USDT	  CRV/USDT	  UNI/USDT	  AAVE/USDT	  BAKE/USDT	  CAKE/USDT	  AXS/USDT	  RDNT/USDT	  EOS/USDT	  MANA/USDT	  WAVES/USDT	  CHZ/USDT	  ACH/USDT	  IMX/USDT	  XMR/USDT	  MKR/USDT	  OG/USDT	  STORJ/USDT	  HIGH/USDT	  MAV/USDT	  HBAR/USDT	  JASMY/USDT	  STG/USDT	  BLZ/USDT	  SSV/USDT	  ROSE/USDT	19:17:18 MACDStrategy_crossed: loaded=True  2023:14616/-0.243/0.762 2024:15754/-0.47/0.637 2025:14164/-0.863/0.452 2026:11156/-0.839/0.383 pass=False t=43.8s errs=0
+  ALGO/USDT	  YGG/USDT	  XLM/USDT	  EGLD/USDT	  UNFI/USDT	  SUSHI/USDT	  COMP/USDT	  VET/USDT	  SXP/USDT	  NEO/USDT	  HFT/USDT	  FLOW/USDT	  FXS/USDT	  ARPA/USDT	  ANKR/USDT	  KAVA/USDT	  HIFI/USDT	  TRU/USDT	  GMX/USDT	  OCEAN/USDT	  AUCTION/USDT	  ZIL/USDT	  TOMO/USDT	  ASTR/USDT	  WOO/USDT	  MDT/USDT	  JOE/USDT	  LEVER/USDT	  AR/USDT	  BNX/USDT	  TWT/USDT	  MTL/USDT	  LRC/USDT	  MOVR/USDT	  KLAY/USDT	  BOND/USDT	  OGN/USDT	  PERP/USDT	  XVG/USDT	  PHB/USDT	  YFI/USDT	  RAD/USDT	  C98/USDT	  RIF/USDT	  AUDIO/USDT	  STMX/USDT	  SUPER/USDT	  ENS/USDT	  KEY/USDT	  GAL/USDT	  THETA/USDT	  RAY/USDT	  LPT/USDT	  QNT/USDT	  XVS/USDT	  PENDLE/USDT	  ONE/USDT	  CELO/USDT	  BNT/USDT	  T/USDT	  POLYX/USDT	  1INCH/USDT	  IOTA/USDT	  DASH/USDT	  CTSI/USDT	  PEOPLE/USDT	  BEL/USDT	  ZRX/USDT	  AGLD/USDT	  IOTX/USDT	  LIT/USDT	  STRAX/USDT	  DUSK/USDT	19:17:51 MultiMa: loaded=True  2023:3586/-0.042/0.988 2024:1481/1.426/1.487 2025:411/-1.779/0.628 2026:911/-1.05/0.728 pass=False t=63.3s errs=0
+19:18:20 PatternRecognition: loaded=True  2023:1862/2.657/1.551 2024:2102/0.376/1.062 2025:1683/-2.543/0.704 2026:1229/-1.588/0.792 pass=False t=27.6s errs=0
+19:18:32 MultiRSI: loaded=True  2023:96287/-0.36/0.482 2024:92414/-0.359/0.498 2025:78623/-0.477/0.373 2026:65154/-0.649/0.242 pass=False t=73.1s errs=0
+19:19:06 PowerTower: loaded=True  2023:25044/-0.065/0.927 2024:29184/-0.225/0.773 2025:24345/-0.665/0.574 2026:14166/-0.994/0.446 pass=False t=45.4s errs=0
+19:19:18 Quickie: loaded=True  2023:23614/0.035/1.038 2024:25708/-0.337/0.752 2025:19172/-0.83/0.545 2026:15034/-0.772/0.449 pass=False t=44.6s errs=0
+19:19:36 ReinforcedAverageStrategy: loaded=True  2023:2170/1.228/1.409 2024:3285/1.14/1.331 2025:1919/-1.976/0.478 2026:1641/-1.264/0.647 pass=False t=28.9s errs=0
+19:20:26 ReinforcedQuickie: loaded=True  2023:13721/-0.312/0.585 2024:13903/-0.287/0.638 2025:11483/-0.601/0.402 2026:7625/-0.695/0.263 pass=False t=67.3s errs=0
+19:20:37 Simple: loaded=True  2023:73712/-0.255/0.72 2024:77357/-0.32/0.693 2025:63218/-0.624/0.489 2026:57975/-0.813/0.314 pass=False t=59.7s errs=0
+19:21:29 Strategy001: loaded=True  2023:41330/-0.285/0.75 2024:49147/-0.401/0.685 2025:40076/-0.624/0.549 2026:26870/-0.902/0.385 pass=False t=51.2s errs=0
+19:21:32 SmoothOperator: loaded=True  2023:41305/-0.268/0.79 2024:47947/-0.307/0.805 2025:40177/-0.634/0.623 2026:29164/-0.74/0.489 pass=False t=64.9s errs=0
+19:22:17 Strategy002: loaded=True  2023:3807/-0.432/0.537 2024:5109/-0.55/0.547 2025:5348/-0.713/0.437 2026:4073/-0.758/0.279 pass=False t=44.2s errs=0
+19:23:10 Strategy003: loaded=True  2023:9818/-0.29/0.664 2024:10658/-0.467/0.592 2025:9923/-0.838/0.387 2026:7995/-0.681/0.322 pass=False t=51.3s errs=0
+19:23:53 Strategy004: loaded=True  2023:15009/-0.231/0.711 2024:15635/-0.282/0.725 2025:14548/-0.845/0.385 2026:10738/-0.602/0.378 pass=False t=42.2s errs=0
+19:24:40 Strategy005: loaded=True  2023:16910/-0.196/0.867 2024:19256/-0.469/0.745 2025:17677/-0.865/0.584 2026:12679/-0.92/0.509 pass=False t=45.7s errs=0
+19:25:38 Supertrend: loaded=True  2023:19455/-0.001/1.0 2024:18594/-0.163/0.933 2025:14817/-0.869/0.7 2026:12185/-0.935/0.673 pass=False t=58.1s errs=0
+19:26:14 SwingHighToSky: loaded=True  2023:18609/-0.042/0.938 2024:20023/-0.229/0.772 2025:14546/-0.81/0.511 2026:11750/-0.927/0.307 pass=False t=34.2s errs=0
+19:29:21 TDSequentialStrategy: loaded=True  2023:10169/-0.449/0.826 2024:12397/-0.232/0.918 2025:12699/-0.875/0.705 2026:8892/-1.248/0.584 pass=False t=186.6s errs=0
+19:31:28 TechnicalExampleStrategy: loaded=True  2023:625886/-0.363/0.292 2024:751991/-0.384/0.291 2025:575316/-0.442/0.25 2026:300662/-0.498/0.209 pass=False t=126.1s errs=0
+19:33:14 TrendRiderStrategy: loaded=True  2023:22177/-0.557/0.516 2024:27073/-0.61/0.517 2025:15198/-0.616/0.483 2026:12742/-0.883/0.326 pass=False t=104.5s errs=0
+19:33:53 UniversalMACD: loaded=True  2023:5935/0.474/1.709 2024:7261/0.194/1.193 2025:5253/-1.008/0.493 2026:3213/-0.068/0.946 pass=False t=37.9s errs=0
+19:34:17 hlhb: loaded=True  2023:2099/-0.609/0.628 2024:2346/-0.277/0.808 2025:2049/-0.942/0.511 2026:1655/-1.385/0.37 pass=False t=23.7s errs=0
+19:34:45 mabStra: loaded=True  2023:11247/0.795/1.196 2024:13368/-0.107/0.978 2025:10848/-1.491/0.725 2026:7677/-1.658/0.669 pass=False t=27.0s errs=0
+19:34:47 multi_tf: loaded=False load: OperationalException: Impossible to load Strategy 'multi_tf'. This class does not exist or contains Python code errors.  pass=None t=Nones errs=0
+19:36:50 BinHV45: loaded=True  2023:2260/-0.59/0.574 2024:1968/-0.785/0.5 2025:1754/-1.016/0.412 2026:2243/-0.306/0.699 pass=False t=122.1s errs=0
+19:40:18 CCIStrategy: loaded=True  2023:26057/-0.456/0.658 2024:26924/-0.42/0.69 2025:22933/-0.622/0.567 2026:16192/-0.877/0.452 pass=False t=207.1s errs=0
+19:42:31 Low_BB: loaded=True  2023:2932/0.415/1.27 2024:3308/0.53/1.381 2025:2121/-0.126/0.918 2026:1153/-0.233/0.861 pass=False t=131.4s errs=0
+19:45:36 ReinforcedSmoothScalp: loaded=True  2023:31000/-0.467/0.264 2024:24883/-0.359/0.394 2025:24907/-0.527/0.225 2026:30214/-0.801/0.098 pass=False t=184.1s errs=0
+19:49:07 Scalp: loaded=True  2023:601629/-0.453/0.036 2024:579487/-0.396/0.057 2025:579265/-0.511/0.027 2026:540404/-0.747/0.013 pass=False t=210.1s errs=0
+19:53:06 SmoothScalp: loaded=True  2023:88495/-0.421/0.205 2024:98155/-0.357/0.306 2025:82793/-0.521/0.168 2026:61822/-0.649/0.084 pass=False t=237.7s errs=0

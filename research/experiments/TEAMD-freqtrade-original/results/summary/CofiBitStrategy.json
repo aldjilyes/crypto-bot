@@ -1,0 +1,100 @@
+{
+ "strategy": "CofiBitStrategy",
+ "loaded": true,
+ "timeframe": "5m",
+ "stoploss": -0.25,
+ "minimal_roi": {
+  "0": 0.1,
+  "20": 0.07,
+  "30": 0.06,
+  "40": 0.05
+ },
+ "trailing": [
+  false,
+  null,
+  0.0,
+  false
+ ],
+ "use_exit_signal": true,
+ "exit_profit_only": false,
+ "ignore_roi_if_entry_signal": false,
+ "startup_candle_count": 0,
+ "custom_stoploss": false,
+ "custom_exit": false,
+ "confirm_trade_entry": false,
+ "path": "fast",
+ "pair_errors": {},
+ "n_pairs_ok": 149,
+ "n_entry_signals": 598937,
+ "n_excluded_universe_flags": 58,
+ "years": {
+  "2023": {
+   "n": 120641,
+   "gross_mean_pct": 0.04,
+   "net_mean_pct": -0.418,
+   "win_pct": 23.3,
+   "pf": 0.187,
+   "max_consec_losses": 135,
+   "acct_end": 4.983,
+   "acct_trades": 66,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 120590,
+    "roi": 39,
+    "stop": 12
+   }
+  },
+  "2024": {
+   "n": 126281,
+   "gross_mean_pct": 0.022,
+   "net_mean_pct": -0.381,
+   "win_pct": 31.9,
+   "pf": 0.267,
+   "max_consec_losses": 121,
+   "acct_end": 4.085,
+   "acct_trades": 76,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 126206,
+    "stop": 45,
+    "roi": 30
+   }
+  },
+  "2025": {
+   "n": 124035,
+   "gross_mean_pct": 0.008,
+   "net_mean_pct": -0.503,
+   "win_pct": 23.7,
+   "pf": 0.17,
+   "max_consec_losses": 148,
+   "acct_end": 4.964,
+   "acct_trades": 73,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 123897,
+    "roi": 106,
+    "stop": 31,
+    "force_exit": 1
+   }
+  },
+  "2026": {
+   "n": 114246,
+   "gross_mean_pct": 0.064,
+   "net_mean_pct": -0.722,
+   "win_pct": 12.4,
+   "pf": 0.071,
+   "max_consec_losses": 212,
+   "acct_end": 4.983,
+   "acct_trades": 91,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 114201,
+    "roi": 41,
+    "stop": 3,
+    "force_exit": 1
+   }
+  },
+  "pass": false
+ },
+ "seconds": 64.4
+}

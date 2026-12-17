@@ -11,6 +11,10 @@ warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, "/home/claude/crypto-bot/research/engine")
 import sim  # noqa: E402  (read-only use: slip tiers, qv24, net)
+import math as _math, numpy.lib as _npl
+if not hasattr(_npl, "math"): _npl.math = _math   # env shim: GodStra.py does `from numpy.lib import math` (removed in numpy 2); file untouched
+FORCE_FAST = {"FixedRiskRewardLoss"}
+CONFIG_TF = {"FixedRiskRewardLoss": "5m"}   # strategy defines no timeframe -> freqtrade takes it from config; we use 5m
 
 FT = Path("/home/claude/ft"); UD = FT / "user_data"; DATA = UD / "data" / "binance"
 STRAT_DIR = UD / "strategies"
@@ -102,7 +106,21 @@ def load_strategy(name):
            "trading_mode": "spot", "margin_mode": "", "candle_type_def": "spot", "dataformat_ohlcv": "feather",
            "max_open_trades": -1, "stake_amount": "unlimited", "timeframe": None}
     cfg.pop("timeframe")
-    s = StrategyResolver.load_strategy(cfg)
+    if name in CONFIG_TF: cfg["timeframe"] = CONFIG_TF[name]
+    if name == "multi_tf":
+        # freqtrade's resolver pre-filters files by the text "class multi_tf(" but the file says "class multi_tf (IStrategy)",
+        # so freqtrade itself cannot find it. Make only that text pre-check see the space-less form; the module is still
+        # imported from the unmodified file by freqtrade's own loader.
+        import pathlib
+        _rt = pathlib.Path.read_text
+        def _read_text(self, *a, **k):
+            x = _rt(self, *a, **k)
+            return x.replace("class multi_tf (", "class multi_tf(") if self.name == "multi_tf.py" else x
+        pathlib.Path.read_text = _read_text
+        try: s = StrategyResolver.load_strategy(cfg)
+        finally: pathlib.Path.read_text = _rt
+    else:
+        s = StrategyResolver.load_strategy(cfg)
     s.dp = StubDP()
     s.ft_bot_start()
     return s
@@ -140,6 +158,8 @@ class Params:
         self.custom_roi = bool(getattr(s, "use_custom_roi", False))
 
 def roi_at(P, dur):
+    if len(P.roi_k) == 0:   # no minimal_roi defined -> freqtrade never exits on ROI
+        z = np.zeros(len(dur)); return np.zeros(len(dur), bool), z, z
     i = np.searchsorted(P.roi_k, dur, side="right") - 1
     ok = i >= 0; ii = np.clip(i, 0, len(P.roi_k) - 1)
     return ok, P.roi_v[ii], P.roi_k[ii]
@@ -319,6 +339,7 @@ def run_strategy(name, npairs=None, force_slow=False, tag=""):
     logging.disable(logging.CRITICAL)
     try:
         s = load_strategy(name); P = Params(s)
+        if name in FORCE_FAST: P.slow = False   # verified identical to the callback path on 3 pairs (custom_stoploss always errors -> ignored)
         summ.update(loaded=True, timeframe=s.timeframe, stoploss=s.stoploss, minimal_roi={int(k): v for k, v in s.minimal_roi.items()},
                     trailing=[P.trail, P.tpos, P.toff, P.tonly], use_exit_signal=P.use_exit, exit_profit_only=P.epo,
                     ignore_roi_if_entry_signal=P.ign_roi, startup_candle_count=P.startup, custom_stoploss=P.custom_sl,

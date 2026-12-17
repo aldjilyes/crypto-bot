@@ -1,0 +1,107 @@
+{
+ "strategy": "TrendRiderStrategy",
+ "loaded": true,
+ "timeframe": "1h",
+ "stoploss": -0.06,
+ "minimal_roi": {
+  "0": 0.229,
+  "124": 0.136,
+  "290": 0.044,
+  "764": 0
+ },
+ "trailing": [
+  true,
+  0.03,
+  0.05,
+  true
+ ],
+ "use_exit_signal": true,
+ "exit_profit_only": false,
+ "ignore_roi_if_entry_signal": false,
+ "startup_candle_count": 210,
+ "custom_stoploss": false,
+ "custom_exit": true,
+ "confirm_trade_entry": true,
+ "path": "slow",
+ "pair_errors": {},
+ "n_pairs_ok": 149,
+ "n_entry_signals": 138625,
+ "n_excluded_universe_flags": 4,
+ "years": {
+  "2023": {
+   "n": 22177,
+   "gross_mean_pct": -0.136,
+   "net_mean_pct": -0.557,
+   "win_pct": 23.1,
+   "pf": 0.516,
+   "max_consec_losses": 95,
+   "acct_end": 4.946,
+   "acct_trades": 118,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "custom_exit": 16701,
+    "roi": 2289,
+    "trail": 2161,
+    "exit_signal": 612,
+    "stop": 414
+   }
+  },
+  "2024": {
+   "n": 27073,
+   "gross_mean_pct": -0.238,
+   "net_mean_pct": -0.61,
+   "win_pct": 23.6,
+   "pf": 0.517,
+   "max_consec_losses": 137,
+   "acct_end": 4.905,
+   "acct_trades": 38,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "custom_exit": 20055,
+    "trail": 2841,
+    "roi": 2831,
+    "exit_signal": 737,
+    "stop": 609
+   }
+  },
+  "2025": {
+   "n": 15198,
+   "gross_mean_pct": -0.155,
+   "net_mean_pct": -0.616,
+   "win_pct": 22.1,
+   "pf": 0.483,
+   "max_consec_losses": 124,
+   "acct_end": 4.913,
+   "acct_trades": 66,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "custom_exit": 11578,
+    "roi": 1859,
+    "trail": 1084,
+    "exit_signal": 502,
+    "stop": 175
+   }
+  },
+  "2026": {
+   "n": 12742,
+   "gross_mean_pct": -0.182,
+   "net_mean_pct": -0.883,
+   "win_pct": 18.2,
+   "pf": 0.326,
+   "max_consec_losses": 81,
+   "acct_end": 4.925,
+   "acct_trades": 46,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "custom_exit": 10061,
+    "roi": 1259,
+    "trail": 900,
+    "exit_signal": 376,
+    "stop": 144,
+    "force_exit": 2
+   }
+  },
+  "pass": false
+ },
+ "seconds": 104.5
+}

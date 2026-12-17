@@ -21,71 +21,73 @@
  "confirm_trade_entry": false,
  "path": "fast",
  "pair_errors": {},
- "n_pairs_ok": 1,
- "n_entry_signals": 3932,
- "n_excluded_universe_flags": 0,
+ "n_pairs_ok": 149,
+ "n_entry_signals": 391225,
+ "n_excluded_universe_flags": 30,
  "years": {
   "2023": {
-   "n": 774,
-   "gross_mean_pct": -0.011,
-   "net_mean_pct": -0.271,
-   "win_pct": 12.3,
-   "pf": 0.078,
-   "max_consec_losses": 59,
-   "acct_end": 4.963,
-   "acct_trades": 135,
+   "n": 88495,
+   "gross_mean_pct": 0.018,
+   "net_mean_pct": -0.421,
+   "win_pct": 27.3,
+   "pf": 0.205,
+   "max_consec_losses": 99,
+   "acct_end": 4.99,
+   "acct_trades": 59,
    "acct_stopped_below5": true,
    "reasons": {
-    "exit_signal": 772,
-    "roi": 2
+    "exit_signal": 82727,
+    "roi": 5768
    }
   },
   "2024": {
-   "n": 770,
-   "gross_mean_pct": 0.033,
-   "net_mean_pct": -0.227,
-   "win_pct": 23.5,
-   "pf": 0.204,
-   "max_consec_losses": 17,
-   "acct_end": 4.992,
-   "acct_trades": 146,
+   "n": 98155,
+   "gross_mean_pct": 0.04,
+   "net_mean_pct": -0.357,
+   "win_pct": 36.1,
+   "pf": 0.306,
+   "max_consec_losses": 105,
+   "acct_end": 4.927,
+   "acct_trades": 165,
    "acct_stopped_below5": true,
    "reasons": {
-    "exit_signal": 762,
-    "roi": 8
+    "exit_signal": 88539,
+    "roi": 9616
    }
   },
   "2025": {
-   "n": 858,
-   "gross_mean_pct": 0.008,
-   "net_mean_pct": -0.252,
-   "win_pct": 14.7,
-   "pf": 0.118,
-   "max_consec_losses": 62,
-   "acct_end": 4.99,
-   "acct_trades": 158,
+   "n": 82793,
+   "gross_mean_pct": -0.038,
+   "net_mean_pct": -0.521,
+   "win_pct": 27.0,
+   "pf": 0.168,
+   "max_consec_losses": 112,
+   "acct_end": 4.935,
+   "acct_trades": 97,
    "acct_stopped_below5": true,
    "reasons": {
-    "exit_signal": 850,
-    "roi": 8
+    "exit_signal": 77195,
+    "roi": 5520,
+    "stop": 78
    }
   },
   "2026": {
-   "n": 792,
-   "gross_mean_pct": 0.018,
-   "net_mean_pct": -0.242,
-   "win_pct": 17.2,
-   "pf": 0.12,
-   "max_consec_losses": 35,
-   "acct_end": 4.955,
-   "acct_trades": 124,
+   "n": 61822,
+   "gross_mean_pct": 0.047,
+   "net_mean_pct": -0.649,
+   "win_pct": 16.5,
+   "pf": 0.084,
+   "max_consec_losses": 135,
+   "acct_end": 4.994,
+   "acct_trades": 71,
    "acct_stopped_below5": true,
    "reasons": {
-    "exit_signal": 789,
-    "roi": 3
+    "exit_signal": 58804,
+    "roi": 3017,
+    "force_exit": 1
    }
   },
   "pass": false
  },
- "seconds": 5.3
+ "seconds": 237.7
 }
