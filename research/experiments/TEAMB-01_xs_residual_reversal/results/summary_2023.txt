@@ -1,0 +1,4 @@
+T=0.1,X1: n=965 gross=-0.608% net=-0.941% win=40.8% pf=0.684 ci=[np.float64(-1.279), np.float64(-0.607)] acct7=4.6977(29tr,dd43.6%) acct37=4.8743 acct37x5=24.99
+T=0.1,X2: n=965 gross=-0.618% net=-0.953% win=30.8% pf=0.722 ci=[np.float64(-1.474), np.float64(-0.411)] acct7=4.6819(17tr,dd42.5%) acct37=4.6942 acct37x5=24.75
+T=0.2,X1: n=178 gross=-0.769% net=-1.086% win=42.7% pf=0.678 ci=[np.float64(-1.92), np.float64(-0.255)] acct7=4.9335(10tr,dd29.5%) acct37=4.7495 acct37x5=26.41
+T=0.2,X2: n=178 gross=-2.133% net=-2.452% win=20.8% pf=0.445 ci=[np.float64(-3.622), np.float64(-1.111)] acct7=4.9816(8tr,dd28.8%) acct37=4.6977 acct37x5=24.55

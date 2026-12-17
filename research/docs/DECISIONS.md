@@ -59,3 +59,6 @@ All 8 configurations are negative in 2023. Total so far: 12 experiments, 63 conf
 
 ## 2026-12-17 01:50 — EXP-013 (panic-flush rebound) rejected on the 2026 holdout (−0.15 %, PF 0.93)
 Also recorded: chasing fast 15-minute rises is negative before costs (the move reverses on average). 13 experiments, 64 configurations: no approved intraday rule.
+
+## 2026-12-17 — Team B (independent, from zero): 8 hypotheses / 32 configs, none passes
+Details are in research/experiments/TEAMB-*. TEAMB-06 (peer-cluster lead-lag) was positive gross in 2023/2024 but failed in 2025.
