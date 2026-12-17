@@ -56,3 +56,6 @@
 
 ## 2026-12-17 01:30 — EXP-011 (H6) and EXP-012 (H7) rejected at dev
 All 8 configurations are negative in 2023. Total so far: 12 experiments, 63 configurations, 0 approved intraday rules. EXP-010 (MA50 on BTC/ETH) remains the only promising rule, and it is not intraday.
+
+## 2026-12-17 01:50 — EXP-013 (panic-flush rebound) rejected on the 2026 holdout (−0.15 %, PF 0.93)
+Also recorded: chasing fast 15-minute rises is negative before costs (the move reverses on average). 13 experiments, 64 configurations: no approved intraday rule.
