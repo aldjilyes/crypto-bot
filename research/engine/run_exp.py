@@ -2,7 +2,7 @@
 Usage: python3 research/engine/run_exp.py EXP-001 2023"""
 import json, os, sys, time, numpy as np, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import sim
-EXITS = {"E10": dict(stop_pct=0.06, tp_pct=0.04, max_hold_min=60), "E7": dict(stop_pct=0.025, tp_pct=0.05, max_hold_min=360), "E8": dict(stop_pct=0.03, arm_pct=0.03, trail_pct=0.02, max_hold_min=360), "E9": dict(stop_pct=0.05, tp_pct=0.10, max_hold_min=1440), "E5": dict(stop_pct=0.08, max_hold_min=1440), "E6": dict(stop_pct=0.08, arm_pct=0.05, trail_pct=0.03, max_hold_min=1440), "E3": dict(stop_pct=0.06, tp_pct=0.15, max_hold_min=4320), "E4": dict(stop_pct=0.06, arm_pct=0.06, trail_pct=0.08, max_hold_min=4320), "E1": dict(stop_pct=0.04, tp_pct=0.06, max_hold_min=720), "E2": dict(stop_pct=0.04, arm_pct=0.03, trail_pct=0.04, max_hold_min=1440)}
+EXITS = {"E11": dict(stop_pct=0.03, tp_pct=0.05, max_hold_min=1440), "E10": dict(stop_pct=0.06, tp_pct=0.04, max_hold_min=60), "E7": dict(stop_pct=0.025, tp_pct=0.05, max_hold_min=360), "E8": dict(stop_pct=0.03, arm_pct=0.03, trail_pct=0.02, max_hold_min=360), "E9": dict(stop_pct=0.05, tp_pct=0.10, max_hold_min=1440), "E5": dict(stop_pct=0.08, max_hold_min=1440), "E6": dict(stop_pct=0.08, arm_pct=0.05, trail_pct=0.03, max_hold_min=1440), "E3": dict(stop_pct=0.06, tp_pct=0.15, max_hold_min=4320), "E4": dict(stop_pct=0.06, arm_pct=0.06, trail_pct=0.08, max_hold_min=4320), "E1": dict(stop_pct=0.04, tp_pct=0.06, max_hold_min=720), "E2": dict(stop_pct=0.04, arm_pct=0.03, trail_pct=0.04, max_hold_min=1440)}
 def ymin(y): return int(dt.datetime(y, 1, 1, tzinfo=dt.timezone.utc).timestamp() // 60)
 
 def h1_signals(S, V, R, lo, hi):
@@ -199,6 +199,18 @@ def h17_signals(S, B, lo, hi):
         p += 1
     return out
 
+def h21_signals(S, lo, hi):
+    import pandas as pd
+    H = to_hourly(S); c = H["c"]; n = len(c); out = []; last = -10**12
+    if n < 100: return out
+    cs = pd.Series(c); e20 = cs.ewm(span=20, adjust=False).mean().values; e50 = cs.ewm(span=50, adjust=False).mean().values
+    q24 = pd.Series(H["qv"]).rolling(24).sum().values; d20 = c / e20 - 1; d50 = c / e50 - 1
+    m = (d20 >= 0.00194) & (d20 < 0.00632) & (d50 < -0.04379) & (q24 >= 5e5) & (H["t"] >= lo) & (H["t"] < hi)
+    m[:60] = False
+    for i in np.where(m)[0]:
+        if H["t"][i] - last >= 720: out.append((int(H["t"][i]), float(-d50[i]))); last = H["t"][i]
+    return out
+
 GRIDS = {"EXP-001": [dict(V=V, R=R, E=E) for V in (5, 10, 20) for R in (0.005, 0.015) for E in ("E1", "E2")],
          "EXP-002": [dict(W=W, M=M, E=E) for W in (0.06, 0.10) for M in (2, 4) for E in ("E1", "E2")],
          "EXP-003": [dict(P=P, E=E) for P in (0.005, 0.015) for E in ("E3", "E4")],
@@ -209,6 +221,7 @@ GRIDS = {"EXP-001": [dict(V=V, R=R, E=E) for V in (5, 10, 20) for R in (0.005, 0
          "EXP-013": [dict(E="E10")],
          "EXP-015": [dict(P=0.005, E="E3")],
          "EXP-016-SEL": [dict(F=-0.003, E="E9")],
+         "EXP-021": [dict(E="E11"), dict(E="E9")],
          "EXP-017": [dict(B=B, E=E) for B in (0.0, 0.05) for E in ("E9", "E1")],
          "EXP-016": [dict(F=F, E=E) for F in (-0.001, -0.003) for E in ("E9", "E1")],
          "EXP-011": [dict(K=K, E=E) for K in (3, 6) for E in ("E7", "E8")],
@@ -217,6 +230,7 @@ SIG = {"EXP-001": lambda S, c, lo, hi: h1_signals(S, c["V"], c["R"], lo, hi), "E
        "EXP-003": lambda S, c, lo, hi: h3_signals(S, c["P"], lo, hi), "EXP-004": lambda S, c, lo, hi: h4_signals(S, c["M4"], lo, hi),
        "EXP-005": lambda S, c, lo, hi: h5_signals(S, c["Q"], lo, hi),
        "EXP-016-SEL": lambda S, c, lo, hi: h16_signals(S, c["F"], lo, hi),
+       "EXP-021": lambda S, c, lo, hi: h21_signals(S, lo, hi),
        "EXP-017": lambda S, c, lo, hi: h17_signals(S, c["B"], lo, hi),
        "EXP-016": lambda S, c, lo, hi: h16_signals(S, c["F"], lo, hi),
        "EXP-015": lambda S, c, lo, hi: h3_signals(S, c["P"], lo, hi),
