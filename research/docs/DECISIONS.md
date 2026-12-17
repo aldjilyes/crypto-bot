@@ -80,3 +80,5 @@ Live scan now posts Binance delisting/monitoring-tag announcements as warnings.
 
 ## 2026-12-17 18:45 — TA study (user-directed; 2026 as dev, 2025/2024 out of sample): no tradable edge.
 There are +5 % moves in 170–240 coins a day, but the indicator-based hit rate (+5 % before −3 %) out of sample is 29–36 %, against a 44 % break-even. The crash-day leaf R1 is rejected. The morning report now includes a daily classic TA scan, labelled untested.
+
+## 2026-12-17 17:45 — EXP-020 (the user's daily TA plan on active coins) rejected: negative in all 4 years for every rule and exit. The morning-report TA section is relabelled watch-only.
