@@ -176,11 +176,13 @@ GRIDS = {"EXP-001": [dict(V=V, R=R, E=E) for V in (5, 10, 20) for R in (0.005, 0
          "EXP-006": [dict(F="H3", P=0.005, E="E3"), dict(F="H3", P=0.015, E="E3"), dict(F="H4", M4=0.40, E="E3")],
          "EXP-007": [dict(E="E5"), dict(E="E6")],
          "EXP-013": [dict(E="E10")],
+         "EXP-015": [dict(P=0.005, E="E3")],
          "EXP-011": [dict(K=K, E=E) for K in (3, 6) for E in ("E7", "E8")],
          "EXP-012": [dict(K7=K, E=E) for K in (3, 6) for E in ("E9", "E2")]}
 SIG = {"EXP-001": lambda S, c, lo, hi: h1_signals(S, c["V"], c["R"], lo, hi), "EXP-002": lambda S, c, lo, hi: h2_signals(S, c["W"], c["M"], lo, hi),
        "EXP-003": lambda S, c, lo, hi: h3_signals(S, c["P"], lo, hi), "EXP-004": lambda S, c, lo, hi: h4_signals(S, c["M4"], lo, hi),
        "EXP-005": lambda S, c, lo, hi: h5_signals(S, c["Q"], lo, hi),
+       "EXP-015": lambda S, c, lo, hi: h3_signals(S, c["P"], lo, hi),
        "EXP-013": lambda S, c, lo, hi: h13_signals(S, lo, hi),
        "EXP-011": lambda S, c, lo, hi: h6_signals(S, c["K"], lo, hi),
        "EXP-012": lambda S, c, lo, hi: h7_signals(S, c["K7"], lo, hi),

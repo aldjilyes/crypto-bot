@@ -12,8 +12,11 @@ RISK_BUDGET = 0.08                  # max loss at stop incl. costs, fraction of 
 STABLE = re.compile(r"^(USDC|FDUSD|TUSD|USDP|BUSD|DAI|PAX|USDS|USDSB|AEUR|EUR|EURI|GBP|AUD|TRY|BRL|USD1|XUSD|BFUSD|UST|USTC|SUSD|PAXG)$")
 LEVER = re.compile(r".+(UP|DOWN|BULL|BEAR)$")
 
+COST_MODEL = os.environ.get("COST_MODEL", "v1")
 def slip(qv24):
-    """Spread + slippage per side from past-24h quote volume (USDT)."""
+    """Spread + slippage per side from past-24h quote volume (USDT). v1 = criteria v1; v2 = ACCEPTANCE_CRITERIA_v2_costs.md."""
+    if COST_MODEL == "v2":
+        return 0.0002 if qv24 >= 50e6 else 0.0006 if qv24 >= 10e6 else 0.0015 if qv24 >= 2e6 else 0.0022 if qv24 >= 0.5e6 else 0.003
     return 0.0003 if qv24 >= 50e6 else 0.0005 if qv24 >= 10e6 else 0.001 if qv24 >= 2e6 else 0.0025 if qv24 >= 0.5e6 else 0.005
 
 def day_min(s):
