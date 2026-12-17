@@ -15,3 +15,5 @@
     - E9: stop 5 %, target 10 %, max 24 h;
     - E1: stop 4 %, target 6 %, max 12 h }
 - **Selection:** highest 2023 mean, n ≥ 100. 2024/2025 run only if 2023 > 0. The 2026 holdout only after passing.
+
+**2023 dev result:** all 4 configurations are positive. Selected by the pre-registered rule (highest mean with n >= 100): F = -0.30 %, E9 (+0.35 %, n 362). It is run unchanged on 2024 and 2025 as `EXP-016-SEL`.
