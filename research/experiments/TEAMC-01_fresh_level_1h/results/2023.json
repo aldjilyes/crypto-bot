@@ -1,0 +1,490 @@
+{
+ "touch_K0|2023": {
+  "n": 316,
+  "mean_pct": -0.773,
+  "median_pct": -2.519,
+  "win_pct": 24.4,
+  "avg_win_pct": 5.85,
+  "avg_loss_pct": -2.91,
+  "pf": 0.649,
+  "ci95_mean_pct": [
+   -1.217,
+   -0.304
+  ],
+  "max_consec_losses": 49,
+  "mean_ex_top5_pct": -1.014,
+  "gross_pct": -0.306,
+  "avg_stop_pct": 2.5,
+  "avg_target_pct": 8.15,
+  "acct_7": {
+   "end": 4.8673,
+   "trades": 83,
+   "max_dd": 47.8,
+   "skipped": {
+    "busy": 87,
+    "notional": 146,
+    "risk": 0
+   }
+  },
+  "acct_37": {
+   "end": 19.0913,
+   "trades": 181,
+   "max_dd": 66.8,
+   "skipped": {
+    "busy": 134,
+    "notional": 1,
+    "risk": 0
+   }
+  },
+  "acct_37_5slots": {
+   "end": 28.34,
+   "trades": 280,
+   "max_dd": 30.1,
+   "skipped": {
+    "full": 30,
+    "notional": 6,
+    "risk": 0,
+    "same_coin": 0
+   }
+  },
+  "monthly": {
+   "2023-01": [
+    21,
+    0.67
+   ],
+   "2023-02": [
+    38,
+    -0.19
+   ],
+   "2023-03": [
+    73,
+    -1.9
+   ],
+   "2023-04": [
+    21,
+    -0.66
+   ],
+   "2023-05": [
+    16,
+    -1.36
+   ],
+   "2023-06": [
+    26,
+    -0.01
+   ],
+   "2023-07": [
+    14,
+    0.38
+   ],
+   "2023-08": [
+    17,
+    -1.11
+   ],
+   "2023-09": [
+    8,
+    -0.58
+   ],
+   "2023-10": [
+    17,
+    -0.24
+   ],
+   "2023-11": [
+    23,
+    -0.43
+   ],
+   "2023-12": [
+    42,
+    -1.05
+   ]
+  },
+  "exit_reasons": {
+   "target": [
+    65,
+    6.35
+   ],
+   "stop": [
+    234,
+    -2.95
+   ],
+   "time": [
+    17,
+    1.96
+   ]
+  },
+  "sum_net_pct": -244.2,
+  "top_coins": [
+   [
+    "DYDXUSDT",
+    19.4
+   ],
+   [
+    "PNTUSDT",
+    17.5
+   ],
+   [
+    "STMXUSDT",
+    14.6
+   ]
+  ],
+  "top_coin_share": null,
+  "n_coins": 209
+ },
+ "touch_K2|2023": {
+  "n": 22,
+  "mean_pct": -0.564,
+  "median_pct": -2.289,
+  "win_pct": 27.3,
+  "avg_win_pct": 4.76,
+  "avg_loss_pct": -2.56,
+  "pf": 0.697,
+  "ci95_mean_pct": [
+   -1.905,
+   0.941
+  ],
+  "max_consec_losses": 8,
+  "mean_ex_top5_pct": -2.232,
+  "gross_pct": -0.039,
+  "avg_stop_pct": 2.18,
+  "avg_target_pct": 6.64,
+  "acct_7": {
+   "end": 5.4172,
+   "trades": 20,
+   "max_dd": 26.3,
+   "skipped": {
+    "busy": 1,
+    "notional": 1,
+    "risk": 0
+   }
+  },
+  "acct_37": {
+   "end": 30.3783,
+   "trades": 21,
+   "max_dd": 21.9,
+   "skipped": {
+    "busy": 1,
+    "notional": 0,
+    "risk": 0
+   }
+  },
+  "acct_37_5slots": {
+   "end": 35.64,
+   "trades": 21,
+   "max_dd": 5.5,
+   "skipped": {
+    "full": 0,
+    "notional": 1,
+    "risk": 0,
+    "same_coin": 0
+   }
+  },
+  "monthly": {
+   "2023-02": [
+    4,
+    2.16
+   ],
+   "2023-03": [
+    2,
+    0.14
+   ],
+   "2023-05": [
+    1,
+    -2.72
+   ],
+   "2023-06": [
+    4,
+    -0.49
+   ],
+   "2023-07": [
+    2,
+    -2.13
+   ],
+   "2023-08": [
+    1,
+    6.35
+   ],
+   "2023-10": [
+    1,
+    -2.4
+   ],
+   "2023-12": [
+    7,
+    -2.33
+   ]
+  },
+  "exit_reasons": {
+   "stop": [
+    16,
+    -2.56
+   ],
+   "time": [
+    2,
+    4.85
+   ],
+   "target": [
+    4,
+    4.71
+   ]
+  },
+  "sum_net_pct": -12.4,
+  "top_coins": [
+   [
+    "YFIIUSDT",
+    6.3
+   ],
+   [
+    "ASTRUSDT",
+    6.3
+   ],
+   [
+    "STGUSDT",
+    6.0
+   ]
+  ],
+  "top_coin_share": null,
+  "n_coins": 21
+ },
+ "spring_K0|2023": {
+  "n": 306,
+  "mean_pct": 0.097,
+  "median_pct": -2.562,
+  "win_pct": 28.4,
+  "avg_win_pct": 8.48,
+  "avg_loss_pct": -3.23,
+  "pf": 1.042,
+  "ci95_mean_pct": [
+   -0.664,
+   0.957
+  ],
+  "max_consec_losses": 12,
+  "mean_ex_top5_pct": -0.457,
+  "gross_pct": 0.467,
+  "avg_stop_pct": 2.93,
+  "avg_target_pct": 10.94,
+  "acct_7": {
+   "end": 4.9471,
+   "trades": 46,
+   "max_dd": 34.3,
+   "skipped": {
+    "busy": 36,
+    "notional": 224,
+    "risk": 0
+   }
+  },
+  "acct_37": {
+   "end": 10.7119,
+   "trades": 193,
+   "max_dd": 81.0,
+   "skipped": {
+    "busy": 111,
+    "notional": 0,
+    "risk": 2
+   }
+  },
+  "acct_37_5slots": {
+   "end": 34.31,
+   "trades": 295,
+   "max_dd": 29.7,
+   "skipped": {
+    "full": 0,
+    "notional": 8,
+    "risk": 2,
+    "same_coin": 1
+   }
+  },
+  "monthly": {
+   "2023-01": [
+    33,
+    1.54
+   ],
+   "2023-02": [
+    35,
+    -1.36
+   ],
+   "2023-03": [
+    34,
+    -0.74
+   ],
+   "2023-04": [
+    12,
+    -0.04
+   ],
+   "2023-05": [
+    16,
+    -1.13
+   ],
+   "2023-06": [
+    15,
+    0.53
+   ],
+   "2023-07": [
+    9,
+    -2.14
+   ],
+   "2023-08": [
+    21,
+    -1.78
+   ],
+   "2023-09": [
+    7,
+    -2.15
+   ],
+   "2023-10": [
+    24,
+    -0.69
+   ],
+   "2023-11": [
+    43,
+    2.44
+   ],
+   "2023-12": [
+    57,
+    0.79
+   ]
+  },
+  "exit_reasons": {
+   "stop": [
+    216,
+    -3.27
+   ],
+   "target": [
+    82,
+    8.75
+   ],
+   "time": [
+    8,
+    2.28
+   ]
+  },
+  "sum_net_pct": 29.8,
+  "top_coins": [
+   [
+    "BTSUSDT",
+    91.9
+   ],
+   [
+    "SNTUSDT",
+    31.2
+   ],
+   [
+    "HIGHUSDT",
+    24.3
+   ]
+  ],
+  "top_coin_share": 3.087,
+  "n_coins": 183
+ },
+ "spring_K2|2023": {
+  "n": 17,
+  "mean_pct": -1.119,
+  "median_pct": -2.415,
+  "win_pct": 23.5,
+  "avg_win_pct": 4.4,
+  "avg_loss_pct": -2.82,
+  "pf": 0.481,
+  "ci95_mean_pct": [
+   -2.497,
+   0.495
+  ],
+  "max_consec_losses": 10,
+  "mean_ex_top5_pct": -2.885,
+  "gross_pct": -0.74,
+  "avg_stop_pct": 2.63,
+  "avg_target_pct": 5.98,
+  "acct_7": {
+   "end": 5.7366,
+   "trades": 17,
+   "max_dd": 26.1,
+   "skipped": {
+    "busy": 0,
+    "notional": 0,
+    "risk": 0
+   }
+  },
+  "acct_37": {
+   "end": 30.3111,
+   "trades": 17,
+   "max_dd": 26.2,
+   "skipped": {
+    "busy": 0,
+    "notional": 0,
+    "risk": 0
+   }
+  },
+  "acct_37_5slots": {
+   "end": 35.61,
+   "trades": 17,
+   "max_dd": 5.3,
+   "skipped": {
+    "full": 0,
+    "notional": 0,
+    "risk": 0,
+    "same_coin": 0
+   }
+  },
+  "monthly": {
+   "2023-01": [
+    2,
+    0.82
+   ],
+   "2023-02": [
+    2,
+    4.58
+   ],
+   "2023-03": [
+    3,
+    -0.41
+   ],
+   "2023-05": [
+    2,
+    -2.6
+   ],
+   "2023-06": [
+    1,
+    -2.0
+   ],
+   "2023-10": [
+    1,
+    -3.63
+   ],
+   "2023-11": [
+    1,
+    -2.14
+   ],
+   "2023-12": [
+    5,
+    -3.12
+   ]
+  },
+  "exit_reasons": {
+   "target": [
+    3,
+    4.75
+   ],
+   "stop": [
+    13,
+    -2.82
+   ],
+   "time": [
+    1,
+    3.35
+   ]
+  },
+  "sum_net_pct": -19.0,
+  "top_coins": [
+   [
+    "LPTUSDT",
+    5.8
+   ],
+   [
+    "AXSUSDT",
+    4.8
+   ],
+   [
+    "PERPUSDT",
+    3.6
+   ]
+  ],
+  "top_coin_share": null,
+  "n_coins": 17
+ }
+}
