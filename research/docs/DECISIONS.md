@@ -70,3 +70,5 @@ H3 is closed. Running count: 15 lead experiments plus 8 Team B; no approved intr
 
 ## 2026-12-17 16:10 — EXP-016 (funding squeeze) rejected in validation (2024 −0.39 %, 2025 −0.90 %); the 2023 gain came from TRB.
 Also recorded, from a pump persistence study (+15 % in 4 h, liquid coins): the next-24 h median is −7.2 % (2023), −4.5 % (2024), −6.7 % (2025), −9.3 % (2026); the share still up after 24 h is 27 / 35 / 28 / 25 %. Night share of pump starts (19:00–07:00 Algiers) is stable at 42–44 %.
+
+## 2026-12-17 16:30 — EXP-017 (buy after a pump fully fades) rejected at dev (−0.32..−0.60 %).
