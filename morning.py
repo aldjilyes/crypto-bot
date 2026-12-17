@@ -34,8 +34,8 @@ def ta_lines():
         return 100 - 100 / (1 + u / (d + 1e-12))
     ex = _re.compile(r"^(USDC|FDUSD|TUSD|USDP|EUR|AEUR|USD1|XUSD|BFUSD|PAXG|WBTC|WBETH|BNSOL|U)USDT$|(UP|DOWN|BULL|BEAR)USDT$|[A-Z]{2,}BUSDT$")
     excl = set("GLMR MOVR RARE ICX SOPH HIFI BSW BAKE MBOX AT GNS HEI".split())
-    tk = sorted([x for x in T if not ex.search(x["symbol"]) and "USD" not in x["symbol"][:-4] and x["symbol"][:-4] not in excl and float(x["quoteVolume"]) > 4e6], key=lambda x: -float(x["quoteVolume"]))[:80]
-    up, oversold = [], []
+    tk = sorted([x for x in T if not ex.search(x["symbol"]) and "USD" not in x["symbol"][:-4] and x["symbol"][:-4] not in excl and float(x["quoteVolume"]) > 1e6], key=lambda x: -float(x["quoteVolume"]))[:160]
+    up, oversold, active = [], [], []
     for x in tk:
         s = x["symbol"]
         try: k = g(B + f"klines?symbol={s}&interval=1d&limit=90")[:-1]
@@ -43,6 +43,8 @@ def ta_lines():
         if len(k) < 60: continue
         c = [float(a[4]) for a in k]; h = [float(a[2]) for a in k]; l = [float(a[3]) for a in k]
         e20, e50, r = ema(c, 20), ema(c, 50), rsi(c); hi30 = max(h[-30:]); lo3 = min(l[-3:]); last = c[-1]
+        o = [float(a[1]) for a in k]; big = sum(1 for i in range(len(k) - 30, len(k)) if h[i] / o[i] - 1 >= 0.20)
+        if big >= 3: active.append((-big, f"- {s[:-4]}: {big} أيام بصعود +20% خلال 30 يومًا | السعر {last:.5g} | RSI {r:.0f} | {'فوق' if last > e20 else 'تحت'} EMA20 ({e20:.5g}) | دعم 3 أيام {lo3:.5g} | قمة 30 يومًا {hi30:.5g}"))
         if last > e20 > e50:
             entry = max(e20, lo3 * 1.01); stop = min(e20, lo3) * 0.97
             up.append((r, f"- {s[:-4]}: {last:.5g} | RSI {r:.0f} | دخول عند التصحيح {entry:.5g} | وقف {stop:.5g} | هدف {hi30:.5g} (قمة 30 يومًا)"))
@@ -50,6 +52,7 @@ def ta_lines():
             oversold.append((r, f"- {s[:-4]}: {last:.5g} | RSI {r:.0f} (تشبّع بيعي + يوم أخضر) | وقف تحت {min(l[-3:]):.5g} | هدف أول EMA20 {e20:.5g}"))
     out = ["### التحليل الفني اليومي (يدوي، غير مثبت — الحلال يُفحص قبل الشراء)"]
     out += ["**اتجاه صاعد (السعر > EMA20 > EMA50):**"] + ([u[1] for u in sorted(up)[:8]] or ["- لا توجد"])
+    out += ["**العملات النشيطة (+20% في يوم واحد 3 مرات أو أكثر خلال 30 يومًا) — أكثر عرضة لحركات كبيرة في الاتجاهين:**"] + ([a[1] for a in sorted(active)[:12]] or ["- لا توجد"])
     out += ["**تصحيح/تشبّع بيعي (دخول سريع وخروج سريع):**"] + ([o[1] for o in sorted(oversold)[:6]] or ["- لا توجد"])
     return out
 
