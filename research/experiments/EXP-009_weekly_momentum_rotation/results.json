@@ -1,0 +1,275 @@
+{
+ "btc_buy_hold_pct": {
+  "2023": 155.6,
+  "2024": 121.3,
+  "2025": -6.3
+ },
+ "results": {
+  "N1_no_regime": {
+   "2023": {
+    "7usdt": {
+     "weeks": 52,
+     "weeks_invested": 47,
+     "mean_week_pct": 3.1,
+     "win_weeks_pct": 40.4,
+     "compounded_pct": -66.1,
+     "baseline_p95_pct": 125.1,
+     "baseline_median_pct": -27.4,
+     "strategy_percentile": 11.4,
+     "account_end": 4.64,
+     "account_halted": true,
+     "max_dd_pct": 33.7
+    },
+    "37usdt": {
+     "weeks": 52,
+     "weeks_invested": 47,
+     "mean_week_pct": 3.1,
+     "win_weeks_pct": 40.4,
+     "compounded_pct": -66.1,
+     "baseline_p95_pct": 125.1,
+     "baseline_median_pct": -27.4,
+     "strategy_percentile": 11.4,
+     "account_end": 12.56,
+     "account_halted": false,
+     "max_dd_pct": 87.1
+    }
+   },
+   "2024": {
+    "7usdt": {
+     "weeks": 53,
+     "weeks_invested": 53,
+     "mean_week_pct": -4.61,
+     "win_weeks_pct": 32.1,
+     "compounded_pct": -98.2,
+     "baseline_p95_pct": 172.1,
+     "baseline_median_pct": -33.1,
+     "strategy_percentile": 0.0,
+     "account_end": 4.65,
+     "account_halted": true,
+     "max_dd_pct": 68.0
+    },
+    "37usdt": {
+     "weeks": 53,
+     "weeks_invested": 53,
+     "mean_week_pct": -4.61,
+     "win_weeks_pct": 32.1,
+     "compounded_pct": -98.2,
+     "baseline_p95_pct": 172.1,
+     "baseline_median_pct": -33.1,
+     "strategy_percentile": 0.0,
+     "account_end": 3.34,
+     "account_halted": true,
+     "max_dd_pct": 95.7
+    }
+   },
+   "2025": {
+    "7usdt": {
+     "weeks": 52,
+     "weeks_invested": 52,
+     "mean_week_pct": -4.72,
+     "win_weeks_pct": 34.6,
+     "compounded_pct": -99.4,
+     "baseline_p95_pct": -44.5,
+     "baseline_median_pct": -86.5,
+     "strategy_percentile": 0.2,
+     "account_end": 4.15,
+     "account_halted": true,
+     "max_dd_pct": 40.7
+    },
+    "37usdt": {
+     "weeks": 52,
+     "weeks_invested": 52,
+     "mean_week_pct": -4.72,
+     "win_weeks_pct": 34.6,
+     "compounded_pct": -99.4,
+     "baseline_p95_pct": -44.5,
+     "baseline_median_pct": -86.5,
+     "strategy_percentile": 0.2,
+     "account_end": 4.13,
+     "account_halted": true,
+     "max_dd_pct": 88.8
+    }
+   }
+  },
+  "N1_regime": {
+   "2023": {
+    "7usdt": {
+     "weeks": 52,
+     "weeks_invested": 27,
+     "mean_week_pct": 1.02,
+     "win_weeks_pct": 37.0,
+     "compounded_pct": -68.1,
+     "baseline_p95_pct": 122.3,
+     "baseline_median_pct": -7.8,
+     "strategy_percentile": 3.1,
+     "account_end": 4.51,
+     "account_halted": true,
+     "max_dd_pct": 44.5
+    },
+    "37usdt": {
+     "weeks": 52,
+     "weeks_invested": 27,
+     "mean_week_pct": 1.02,
+     "win_weeks_pct": 37.0,
+     "compounded_pct": -68.1,
+     "baseline_p95_pct": 122.3,
+     "baseline_median_pct": -7.8,
+     "strategy_percentile": 3.1,
+     "account_end": 11.8,
+     "account_halted": false,
+     "max_dd_pct": 78.5
+    }
+   },
+   "2024": {
+    "7usdt": {
+     "weeks": 53,
+     "weeks_invested": 33,
+     "mean_week_pct": -3.07,
+     "win_weeks_pct": 36.4,
+     "compounded_pct": -84.1,
+     "baseline_p95_pct": 56.8,
+     "baseline_median_pct": -51.3,
+     "strategy_percentile": 3.8,
+     "account_end": 4.82,
+     "account_halted": true,
+     "max_dd_pct": 55.2
+    },
+    "37usdt": {
+     "weeks": 53,
+     "weeks_invested": 33,
+     "mean_week_pct": -3.07,
+     "win_weeks_pct": 36.4,
+     "compounded_pct": -84.1,
+     "baseline_p95_pct": 56.8,
+     "baseline_median_pct": -51.3,
+     "strategy_percentile": 3.8,
+     "account_end": 5.87,
+     "account_halted": false,
+     "max_dd_pct": 89.9
+    }
+   },
+   "2025": {
+    "7usdt": {
+     "weeks": 52,
+     "weeks_invested": 25,
+     "mean_week_pct": -2.92,
+     "win_weeks_pct": 32.0,
+     "compounded_pct": -86.7,
+     "baseline_p95_pct": -17.8,
+     "baseline_median_pct": -68.0,
+     "strategy_percentile": 4.7,
+     "account_end": 4.15,
+     "account_halted": true,
+     "max_dd_pct": 40.7
+    },
+    "37usdt": {
+     "weeks": 52,
+     "weeks_invested": 25,
+     "mean_week_pct": -2.92,
+     "win_weeks_pct": 32.0,
+     "compounded_pct": -86.7,
+     "baseline_p95_pct": -17.8,
+     "baseline_median_pct": -68.0,
+     "strategy_percentile": 4.7,
+     "account_end": 2.72,
+     "account_halted": true,
+     "max_dd_pct": 92.7
+    }
+   }
+  },
+  "N3_no_regime": {
+   "2023": {
+    "37usdt": {
+     "weeks": 52,
+     "weeks_invested": 47,
+     "mean_week_pct": 2.13,
+     "win_weeks_pct": 40.4,
+     "compounded_pct": 32.0,
+     "baseline_p95_pct": 79.1,
+     "baseline_median_pct": -16.9,
+     "strategy_percentile": 82.9,
+     "account_end": 48.86,
+     "account_halted": false,
+     "max_dd_pct": 53.7
+    }
+   },
+   "2024": {
+    "37usdt": {
+     "weeks": 53,
+     "weeks_invested": 53,
+     "mean_week_pct": -3.76,
+     "win_weeks_pct": 30.2,
+     "compounded_pct": -92.8,
+     "baseline_p95_pct": 107.8,
+     "baseline_median_pct": -17.8,
+     "strategy_percentile": 0.0,
+     "account_end": 14.51,
+     "account_halted": true,
+     "max_dd_pct": 63.6
+    }
+   },
+   "2025": {
+    "37usdt": {
+     "weeks": 52,
+     "weeks_invested": 52,
+     "mean_week_pct": -5.03,
+     "win_weeks_pct": 36.5,
+     "compounded_pct": -96.8,
+     "baseline_p95_pct": -63.0,
+     "baseline_median_pct": -83.8,
+     "strategy_percentile": 0.1,
+     "account_end": 14.53,
+     "account_halted": true,
+     "max_dd_pct": 60.7
+    }
+   }
+  },
+  "N3_regime": {
+   "2023": {
+    "37usdt": {
+     "weeks": 52,
+     "weeks_invested": 27,
+     "mean_week_pct": 1.83,
+     "win_weeks_pct": 37.0,
+     "compounded_pct": 12.0,
+     "baseline_p95_pct": 83.8,
+     "baseline_median_pct": 0.5,
+     "strategy_percentile": 63.4,
+     "account_end": 41.44,
+     "account_halted": false,
+     "max_dd_pct": 45.7
+    }
+   },
+   "2024": {
+    "37usdt": {
+     "weeks": 53,
+     "weeks_invested": 33,
+     "mean_week_pct": -2.15,
+     "win_weeks_pct": 36.4,
+     "compounded_pct": -69.7,
+     "baseline_p95_pct": 16.8,
+     "baseline_median_pct": -43.3,
+     "strategy_percentile": 4.7,
+     "account_end": 12.83,
+     "account_halted": true,
+     "max_dd_pct": 70.6
+    }
+   },
+   "2025": {
+    "37usdt": {
+     "weeks": 52,
+     "weeks_invested": 25,
+     "mean_week_pct": -3.71,
+     "win_weeks_pct": 40.0,
+     "compounded_pct": -74.2,
+     "baseline_p95_pct": -35.5,
+     "baseline_median_pct": -63.4,
+     "strategy_percentile": 14.9,
+     "account_end": 12.94,
+     "account_halted": true,
+     "max_dd_pct": 65.0
+    }
+   }
+  }
+ }
+}

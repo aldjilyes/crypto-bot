@@ -1,0 +1,259 @@
+{
+ "btc_buy_hold_pct": {
+  "2023": 155.6,
+  "2024": 121.3,
+  "2025": -6.3
+ },
+ "results": {
+  "A_no_regime": {
+   "2023": {
+    "n": 1147,
+    "mean_pct": 3.201,
+    "median_pct": -10.64,
+    "win_pct": 30.2,
+    "avg_win_pct": 44.15,
+    "avg_loss_pct": -14.49,
+    "pf": 1.316,
+    "ci95_mean_pct": [
+     0.453,
+     6.183
+    ],
+    "max_consec_losses": 16,
+    "mean_ex_top5_pct": 1.042,
+    "account_7usdt": {
+     "end": 7.0,
+     "trades": 0,
+     "max_dd": 0,
+     "skipped": {
+      "busy": 0,
+      "notional": 6,
+      "risk": 1141
+     }
+    },
+    "account_37usdt_5pos": {
+     "end": 37.0,
+     "trades": 0,
+     "max_dd": 0,
+     "skipped": {
+      "full": 0,
+      "notional": 6,
+      "risk": 1141,
+      "same_coin": 0
+     }
+    },
+    "exits": {
+     "trend": 823,
+     "stop": 310,
+     "time": 14
+    }
+   },
+   "2024": {
+    "n": 1791,
+    "mean_pct": -0.65,
+    "median_pct": -12.189,
+    "win_pct": 27.7,
+    "avg_win_pct": 37.0,
+    "avg_loss_pct": -15.07,
+    "pf": 0.94,
+    "ci95_mean_pct": [
+     -2.335,
+     1.166
+    ],
+    "max_consec_losses": 21,
+    "mean_ex_top5_pct": -1.698,
+    "account_7usdt": {
+     "end": 7.0,
+     "trades": 0,
+     "max_dd": 0,
+     "skipped": {
+      "busy": 0,
+      "notional": 0,
+      "risk": 1791
+     }
+    },
+    "account_37usdt_5pos": {
+     "end": 37.0,
+     "trades": 0,
+     "max_dd": 0,
+     "skipped": {
+      "full": 0,
+      "notional": 0,
+      "risk": 1791,
+      "same_coin": 0
+     }
+    },
+    "exits": {
+     "trend": 1203,
+     "stop": 585,
+     "time": 3
+    }
+   },
+   "2025": {
+    "n": 1182,
+    "mean_pct": -7.615,
+    "median_pct": -14.37,
+    "win_pct": 17.1,
+    "avg_win_pct": 27.56,
+    "avg_loss_pct": -14.87,
+    "pf": 0.382,
+    "ci95_mean_pct": [
+     -9.32,
+     -5.398
+    ],
+    "max_consec_losses": 28,
+    "mean_ex_top5_pct": -9.17,
+    "account_7usdt": {
+     "end": 7.0,
+     "trades": 0,
+     "max_dd": 0,
+     "skipped": {
+      "busy": 0,
+      "notional": 0,
+      "risk": 1182
+     }
+    },
+    "account_37usdt_5pos": {
+     "end": 37.0,
+     "trades": 0,
+     "max_dd": 0,
+     "skipped": {
+      "full": 0,
+      "notional": 0,
+      "risk": 1182,
+      "same_coin": 0
+     }
+    },
+    "exits": {
+     "trend": 727,
+     "stop": 449,
+     "time": 6
+    }
+   }
+  },
+  "B_btc_above_ma50": {
+   "2023": {
+    "n": 834,
+    "mean_pct": 5.412,
+    "median_pct": -10.536,
+    "win_pct": 31.3,
+    "avg_win_pct": 49.15,
+    "avg_loss_pct": -14.51,
+    "pf": 1.543,
+    "ci95_mean_pct": [
+     1.941,
+     9.268
+    ],
+    "max_consec_losses": 14,
+    "mean_ex_top5_pct": 2.676,
+    "account_7usdt": {
+     "end": 7.0,
+     "trades": 0,
+     "max_dd": 0,
+     "skipped": {
+      "busy": 0,
+      "notional": 2,
+      "risk": 832
+     }
+    },
+    "account_37usdt_5pos": {
+     "end": 37.0,
+     "trades": 0,
+     "max_dd": 0,
+     "skipped": {
+      "full": 0,
+      "notional": 2,
+      "risk": 832,
+      "same_coin": 0
+     }
+    },
+    "exits": {
+     "trend": 599,
+     "stop": 222,
+     "time": 13
+    }
+   },
+   "2024": {
+    "n": 1716,
+    "mean_pct": -0.607,
+    "median_pct": -12.3,
+    "win_pct": 27.6,
+    "avg_win_pct": 37.44,
+    "avg_loss_pct": -15.13,
+    "pf": 0.945,
+    "ci95_mean_pct": [
+     -2.324,
+     1.208
+    ],
+    "max_consec_losses": 21,
+    "mean_ex_top5_pct": -1.699,
+    "account_7usdt": {
+     "end": 7.0,
+     "trades": 0,
+     "max_dd": 0,
+     "skipped": {
+      "busy": 0,
+      "notional": 0,
+      "risk": 1716
+     }
+    },
+    "account_37usdt_5pos": {
+     "end": 37.0,
+     "trades": 0,
+     "max_dd": 0,
+     "skipped": {
+      "full": 0,
+      "notional": 0,
+      "risk": 1716,
+      "same_coin": 0
+     }
+    },
+    "exits": {
+     "trend": 1152,
+     "stop": 562,
+     "time": 2
+    }
+   },
+   "2025": {
+    "n": 956,
+    "mean_pct": -6.047,
+    "median_pct": -12.229,
+    "win_pct": 19.4,
+    "avg_win_pct": 27.8,
+    "avg_loss_pct": -14.17,
+    "pf": 0.471,
+    "ci95_mean_pct": [
+     -8.06,
+     -3.369
+    ],
+    "max_consec_losses": 21,
+    "mean_ex_top5_pct": -7.927,
+    "account_7usdt": {
+     "end": 7.0,
+     "trades": 0,
+     "max_dd": 0,
+     "skipped": {
+      "busy": 0,
+      "notional": 0,
+      "risk": 956
+     }
+    },
+    "account_37usdt_5pos": {
+     "end": 37.0,
+     "trades": 0,
+     "max_dd": 0,
+     "skipped": {
+      "full": 0,
+      "notional": 0,
+      "risk": 956,
+      "same_coin": 0
+     }
+    },
+    "exits": {
+     "trend": 637,
+     "stop": 315,
+     "time": 4
+    }
+   }
+  }
+ }
+}
