@@ -7,7 +7,7 @@ def load(s, y):
     if not os.path.exists(f): return None
     d = pd.read_csv(f)
     if d.empty: return None
-    d["m"] = pd.to_datetime(d.create_time).astype("int64") // 60_000_000_000
+    d["m"] = (pd.to_datetime(d.create_time) - pd.Timestamp("1970-01-01")) // pd.Timedelta(minutes=1)
     for c in ("oi", "top_pos_ls", "global_ls"): d[c] = pd.to_numeric(d[c], errors="coerce")
     d = d.dropna(subset=["oi", "global_ls"]).drop_duplicates("m").sort_values("m").reset_index(drop=True)
     return d

@@ -74,3 +74,6 @@ Also recorded, from a pump persistence study (+15 % in 4 h, liquid coins): the n
 ## 2026-12-17 16:30 — EXP-017 (buy after a pump fully fades) rejected at dev (−0.32..−0.60 %).
 
 ## 2026-12-17 17:10 — EXP-018 (Binance announcement events) inconclusive/rejected: too few usable positive events; tag removals negative.
+
+## 2026-12-17 18:00 — EXP-019 (futures positioning: OI, long/short ratios) rejected at dev; all 8 configurations negative.
+Live scan now posts Binance delisting/monitoring-tag announcements as warnings.
