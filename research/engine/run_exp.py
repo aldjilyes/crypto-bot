@@ -168,6 +168,19 @@ def h13_signals(S, lo, hi):
         if t[i] - last >= 60: out.append((int(t[i]), float(liq[i]))); last = t[i]
     return out
 
+def h16_signals(S, F, lo, hi):
+    f = f"{sim.ROOT}/funding/{S.s}.csv"
+    if not os.path.exists(f): return []
+    out = []; last = -10**12
+    for line in open(f):
+        a = line.strip().split(",")
+        if len(a) < 3: continue
+        t = int(a[0]) // 60000; r = float(a[2])
+        if r > F or not (lo <= t < hi) or t - last < 1440: continue
+        if S.qv24(t) < 1e6: continue
+        out.append((t, -r)); last = t
+    return out
+
 GRIDS = {"EXP-001": [dict(V=V, R=R, E=E) for V in (5, 10, 20) for R in (0.005, 0.015) for E in ("E1", "E2")],
          "EXP-002": [dict(W=W, M=M, E=E) for W in (0.06, 0.10) for M in (2, 4) for E in ("E1", "E2")],
          "EXP-003": [dict(P=P, E=E) for P in (0.005, 0.015) for E in ("E3", "E4")],
@@ -177,11 +190,13 @@ GRIDS = {"EXP-001": [dict(V=V, R=R, E=E) for V in (5, 10, 20) for R in (0.005, 0
          "EXP-007": [dict(E="E5"), dict(E="E6")],
          "EXP-013": [dict(E="E10")],
          "EXP-015": [dict(P=0.005, E="E3")],
+         "EXP-016": [dict(F=F, E=E) for F in (-0.001, -0.003) for E in ("E9", "E1")],
          "EXP-011": [dict(K=K, E=E) for K in (3, 6) for E in ("E7", "E8")],
          "EXP-012": [dict(K7=K, E=E) for K in (3, 6) for E in ("E9", "E2")]}
 SIG = {"EXP-001": lambda S, c, lo, hi: h1_signals(S, c["V"], c["R"], lo, hi), "EXP-002": lambda S, c, lo, hi: h2_signals(S, c["W"], c["M"], lo, hi),
        "EXP-003": lambda S, c, lo, hi: h3_signals(S, c["P"], lo, hi), "EXP-004": lambda S, c, lo, hi: h4_signals(S, c["M4"], lo, hi),
        "EXP-005": lambda S, c, lo, hi: h5_signals(S, c["Q"], lo, hi),
+       "EXP-016": lambda S, c, lo, hi: h16_signals(S, c["F"], lo, hi),
        "EXP-015": lambda S, c, lo, hi: h3_signals(S, c["P"], lo, hi),
        "EXP-013": lambda S, c, lo, hi: h13_signals(S, lo, hi),
        "EXP-011": lambda S, c, lo, hi: h6_signals(S, c["K"], lo, hi),
