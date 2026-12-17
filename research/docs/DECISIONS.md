@@ -53,3 +53,6 @@
 ## 2026-12-17 01:30 — Strategy direction changed: intraday → trend/allocation (user asked to change the whole strategy)
 - EXP-008 (altcoin trend following) and EXP-009 (weekly momentum rotation) are rejected.
 - EXP-010: an MA50 trend filter on BTC and on ETH is positive in 2023, 2024, 2025 **and** in the 2026 holdout, which was opened once after the freeze commit. It is **not approved**: there are too few trades for statistical gates. Forward paper tracking starts; its state is in the morning report.
+
+## 2026-12-17 01:30 — EXP-011 (H6) and EXP-012 (H7) rejected at dev
+All 8 configurations are negative in 2023. Total so far: 12 experiments, 63 configurations, 0 approved intraday rules. EXP-010 (MA50 on BTC/ETH) remains the only promising rule, and it is not intraday.
