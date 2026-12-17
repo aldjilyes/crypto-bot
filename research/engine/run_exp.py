@@ -2,7 +2,7 @@
 Usage: python3 research/engine/run_exp.py EXP-001 2023"""
 import json, os, sys, time, numpy as np, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import sim
-EXITS = {"E7": dict(stop_pct=0.025, tp_pct=0.05, max_hold_min=360), "E8": dict(stop_pct=0.03, arm_pct=0.03, trail_pct=0.02, max_hold_min=360), "E9": dict(stop_pct=0.05, tp_pct=0.10, max_hold_min=1440), "E5": dict(stop_pct=0.08, max_hold_min=1440), "E6": dict(stop_pct=0.08, arm_pct=0.05, trail_pct=0.03, max_hold_min=1440), "E3": dict(stop_pct=0.06, tp_pct=0.15, max_hold_min=4320), "E4": dict(stop_pct=0.06, arm_pct=0.06, trail_pct=0.08, max_hold_min=4320), "E1": dict(stop_pct=0.04, tp_pct=0.06, max_hold_min=720), "E2": dict(stop_pct=0.04, arm_pct=0.03, trail_pct=0.04, max_hold_min=1440)}
+EXITS = {"E10": dict(stop_pct=0.06, tp_pct=0.04, max_hold_min=60), "E7": dict(stop_pct=0.025, tp_pct=0.05, max_hold_min=360), "E8": dict(stop_pct=0.03, arm_pct=0.03, trail_pct=0.02, max_hold_min=360), "E9": dict(stop_pct=0.05, tp_pct=0.10, max_hold_min=1440), "E5": dict(stop_pct=0.08, max_hold_min=1440), "E6": dict(stop_pct=0.08, arm_pct=0.05, trail_pct=0.03, max_hold_min=1440), "E3": dict(stop_pct=0.06, tp_pct=0.15, max_hold_min=4320), "E4": dict(stop_pct=0.06, arm_pct=0.06, trail_pct=0.08, max_hold_min=4320), "E1": dict(stop_pct=0.04, tp_pct=0.06, max_hold_min=720), "E2": dict(stop_pct=0.04, arm_pct=0.03, trail_pct=0.04, max_hold_min=1440)}
 def ymin(y): return int(dt.datetime(y, 1, 1, tzinfo=dt.timezone.utc).timestamp() // 60)
 
 def h1_signals(S, V, R, lo, hi):
@@ -158,6 +158,16 @@ def h7_signals(S, K, lo, hi):
         if t[i] - last >= 1440: out.append((int(t[i]), float(nn[i] / mn[i]))); last = t[i]
     return out
 
+def h13_signals(S, lo, hi):
+    b = S.b5; c = b["c"]; q = b["qv"]; t = S.t5 + 5; n = len(c); out = []; last = -10**12
+    if n < 400: return out
+    cs = np.concatenate([[0], np.cumsum(q)]); liq = np.zeros(n); liq[288:] = cs[288:n] - cs[:n - 288]
+    contig = np.zeros(n, bool); contig[3:] = (S.t5[3:] - S.t5[:-3]) == 15
+    r15 = np.full(n, np.nan); r15[3:] = c[3:] / c[:-3] - 1
+    for i in np.where(contig & (r15 <= -0.10) & (liq >= 1e6) & (t >= lo) & (t < hi))[0]:
+        if t[i] - last >= 60: out.append((int(t[i]), float(liq[i]))); last = t[i]
+    return out
+
 GRIDS = {"EXP-001": [dict(V=V, R=R, E=E) for V in (5, 10, 20) for R in (0.005, 0.015) for E in ("E1", "E2")],
          "EXP-002": [dict(W=W, M=M, E=E) for W in (0.06, 0.10) for M in (2, 4) for E in ("E1", "E2")],
          "EXP-003": [dict(P=P, E=E) for P in (0.005, 0.015) for E in ("E3", "E4")],
@@ -165,11 +175,13 @@ GRIDS = {"EXP-001": [dict(V=V, R=R, E=E) for V in (5, 10, 20) for R in (0.005, 0
          "EXP-005": [dict(Q=Q, E=E) for Q in (0.10, 0.25) for E in ("E3", "E4")],
          "EXP-006": [dict(F="H3", P=0.005, E="E3"), dict(F="H3", P=0.015, E="E3"), dict(F="H4", M4=0.40, E="E3")],
          "EXP-007": [dict(E="E5"), dict(E="E6")],
+         "EXP-013": [dict(E="E10")],
          "EXP-011": [dict(K=K, E=E) for K in (3, 6) for E in ("E7", "E8")],
          "EXP-012": [dict(K7=K, E=E) for K in (3, 6) for E in ("E9", "E2")]}
 SIG = {"EXP-001": lambda S, c, lo, hi: h1_signals(S, c["V"], c["R"], lo, hi), "EXP-002": lambda S, c, lo, hi: h2_signals(S, c["W"], c["M"], lo, hi),
        "EXP-003": lambda S, c, lo, hi: h3_signals(S, c["P"], lo, hi), "EXP-004": lambda S, c, lo, hi: h4_signals(S, c["M4"], lo, hi),
        "EXP-005": lambda S, c, lo, hi: h5_signals(S, c["Q"], lo, hi),
+       "EXP-013": lambda S, c, lo, hi: h13_signals(S, lo, hi),
        "EXP-011": lambda S, c, lo, hi: h6_signals(S, c["K"], lo, hi),
        "EXP-012": lambda S, c, lo, hi: h7_signals(S, c["K7"], lo, hi),
        "EXP-006": lambda S, c, lo, hi: [x for x in (h3_signals(S, c["P"], lo, hi) if c["F"] == "H3" else h4_signals(S, c["M4"], lo, hi)) if btc_up(x[0])]}
