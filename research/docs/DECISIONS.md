@@ -94,3 +94,5 @@ There are +5 % moves in 170–240 coins a day, but the indicator-based hit rate 
 ## 2026-12-17 — Team D: 52 ORIGINAL freqtrade-strategies (unmodified code, signals from freqtrade's own resolver; cross-checked against freqtrade's offline Backtesting). None passes. No strategy is net positive in 2025. Seven were positive in 2023 and 2024 (bull-market exposure), then all failed in 2025.
 
 ## 2026-12-17 22:35 — EXP-025 (Team D TA strategies gated by BTC > MA50) rejected: negative in both 2025 and 2026 for all 7.
+
+## 2026-12-17 23:00 — EXP-026 (morning mid-pump buy plus altcoin breadth) rejected at dev; the breadth filter made it worse.
