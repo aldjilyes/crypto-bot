@@ -62,3 +62,5 @@ Also recorded: chasing fast 15-minute rises is negative before costs (the move r
 
 ## 2026-12-17 — Team B (independent, from zero): 8 hypotheses / 32 configs, none passes
 Details are in research/experiments/TEAMB-*. TEAMB-06 (peer-cluster lead-lag) was positive gross in 2023/2024 but failed in 2025.
+
+## 2026-12-17 09:10 — EXP-014 (TEAMB-06 strict) rejected: 2024 −0.18 %, 2025 −1.09 %.
