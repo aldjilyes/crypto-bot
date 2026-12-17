@@ -92,3 +92,5 @@ There are +5 % moves in 170–240 coins a day, but the indicator-based hit rate 
 ## 2026-12-17 — Team C (support/resistance): 33 scenarios / 130 configurations. 12 passed 2023; all failed 2024 and/or 2025. The 2026 holdout was not opened. The user's S/R rulebook gave +2.07 % in 2023, −1.66 % in 2024 and −1.92 % in 2025.
 
 ## 2026-12-17 — Team D: 52 ORIGINAL freqtrade-strategies (unmodified code, signals from freqtrade's own resolver; cross-checked against freqtrade's offline Backtesting). None passes. No strategy is net positive in 2025. Seven were positive in 2023 and 2024 (bull-market exposure), then all failed in 2025.
+
+## 2026-12-17 22:35 — EXP-025 (Team D TA strategies gated by BTC > MA50) rejected: negative in both 2025 and 2026 for all 7.
