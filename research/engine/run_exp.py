@@ -2,7 +2,7 @@
 Usage: python3 research/engine/run_exp.py EXP-001 2023"""
 import json, os, sys, time, numpy as np, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import sim
-EXITS = {"E5": dict(stop_pct=0.08, max_hold_min=1440), "E6": dict(stop_pct=0.08, arm_pct=0.05, trail_pct=0.03, max_hold_min=1440), "E3": dict(stop_pct=0.06, tp_pct=0.15, max_hold_min=4320), "E4": dict(stop_pct=0.06, arm_pct=0.06, trail_pct=0.08, max_hold_min=4320), "E1": dict(stop_pct=0.04, tp_pct=0.06, max_hold_min=720), "E2": dict(stop_pct=0.04, arm_pct=0.03, trail_pct=0.04, max_hold_min=1440)}
+EXITS = {"E7": dict(stop_pct=0.025, tp_pct=0.05, max_hold_min=360), "E8": dict(stop_pct=0.03, arm_pct=0.03, trail_pct=0.02, max_hold_min=360), "E9": dict(stop_pct=0.05, tp_pct=0.10, max_hold_min=1440), "E5": dict(stop_pct=0.08, max_hold_min=1440), "E6": dict(stop_pct=0.08, arm_pct=0.05, trail_pct=0.03, max_hold_min=1440), "E3": dict(stop_pct=0.06, tp_pct=0.15, max_hold_min=4320), "E4": dict(stop_pct=0.06, arm_pct=0.06, trail_pct=0.08, max_hold_min=4320), "E1": dict(stop_pct=0.04, tp_pct=0.06, max_hold_min=720), "E2": dict(stop_pct=0.04, arm_pct=0.03, trail_pct=0.04, max_hold_min=1440)}
 def ymin(y): return int(dt.datetime(y, 1, 1, tzinfo=dt.timezone.utc).timestamp() // 60)
 
 def h1_signals(S, V, R, lo, hi):
@@ -129,16 +129,49 @@ def h7c_signals(S, lo, hi, counts):
             out.append((t, float(q24[k]))); last = t
     return out
 
+def to_15m(S):
+    b = S.b5; k = S.t5 // 15; u, idx = np.unique(k, return_index=True)
+    return dict(t=(u + 1) * 15, o=b["o"][idx], h=np.maximum.reduceat(b["h"], idx), l=np.minimum.reduceat(b["l"], idx),
+                c=b["c"][np.r_[idx[1:] - 1, len(k) - 1]], qv=np.add.reduceat(b["qv"], idx), tbq=np.add.reduceat(b["tbq"], idx))
+
+def h6_signals(S, K, lo, hi):
+    import pandas as pd
+    F = to_15m(S); n = len(F["t"]); out = []; last = -10**12
+    if n < 200: return out
+    hh = pd.Series(F["h"]).shift(1).rolling(16).max().values; mq = pd.Series(F["qv"]).shift(1).rolling(96).mean().values
+    rng = F["h"] - F["l"]; body = F["c"] - F["o"]; tk = np.divide(F["tbq"], F["qv"], out=np.zeros(n), where=F["qv"] > 0)
+    m = (F["c"] > hh) & (body > 0) & (body >= 0.6 * rng) & (F["qv"] >= K * mq) & (tk >= 0.6) & (mq * 96 >= 5e6) & (F["c"] / F["o"] - 1 <= 0.06) & (F["t"] >= lo) & (F["t"] < hi)
+    for i in np.where(m)[0]:
+        if F["t"][i] - last >= 240: out.append((int(F["t"][i]), float(F["qv"][i] / mq[i]))); last = F["t"][i]
+    return out
+
+def h7_signals(S, K, lo, hi):
+    import pandas as pd
+    b = S.b5; k = S.t5 // 60; u, idx = np.unique(k, return_index=True)
+    c = b["c"][np.r_[idx[1:] - 1, len(k) - 1]]; nn = np.add.reduceat(b["n"].astype(float), idx); qv = np.add.reduceat(b["qv"], idx); tbq = np.add.reduceat(b["tbq"], idx)
+    t = (u + 1) * 60; n = len(t); out = []; last = -10**12
+    if n < 100: return out
+    mn = pd.Series(nn).shift(1).rolling(72).mean().values; q24 = pd.Series(qv).rolling(24).sum().values
+    r1 = np.r_[np.nan, c[1:] / c[:-1] - 1]; tk = np.divide(tbq, qv, out=np.zeros(n), where=qv > 0)
+    m = (nn >= K * mn) & (np.abs(r1) <= 0.02) & (tk >= 0.55) & (q24 >= 2e6) & (t >= lo) & (t < hi)
+    for i in np.where(m)[0]:
+        if t[i] - last >= 1440: out.append((int(t[i]), float(nn[i] / mn[i]))); last = t[i]
+    return out
+
 GRIDS = {"EXP-001": [dict(V=V, R=R, E=E) for V in (5, 10, 20) for R in (0.005, 0.015) for E in ("E1", "E2")],
          "EXP-002": [dict(W=W, M=M, E=E) for W in (0.06, 0.10) for M in (2, 4) for E in ("E1", "E2")],
          "EXP-003": [dict(P=P, E=E) for P in (0.005, 0.015) for E in ("E3", "E4")],
          "EXP-004": [dict(M4=M, E=E) for M in (0.20, 0.40) for E in ("E3", "E4")],
          "EXP-005": [dict(Q=Q, E=E) for Q in (0.10, 0.25) for E in ("E3", "E4")],
          "EXP-006": [dict(F="H3", P=0.005, E="E3"), dict(F="H3", P=0.015, E="E3"), dict(F="H4", M4=0.40, E="E3")],
-         "EXP-007": [dict(E="E5"), dict(E="E6")]}
+         "EXP-007": [dict(E="E5"), dict(E="E6")],
+         "EXP-011": [dict(K=K, E=E) for K in (3, 6) for E in ("E7", "E8")],
+         "EXP-012": [dict(K7=K, E=E) for K in (3, 6) for E in ("E9", "E2")]}
 SIG = {"EXP-001": lambda S, c, lo, hi: h1_signals(S, c["V"], c["R"], lo, hi), "EXP-002": lambda S, c, lo, hi: h2_signals(S, c["W"], c["M"], lo, hi),
        "EXP-003": lambda S, c, lo, hi: h3_signals(S, c["P"], lo, hi), "EXP-004": lambda S, c, lo, hi: h4_signals(S, c["M4"], lo, hi),
        "EXP-005": lambda S, c, lo, hi: h5_signals(S, c["Q"], lo, hi),
+       "EXP-011": lambda S, c, lo, hi: h6_signals(S, c["K"], lo, hi),
+       "EXP-012": lambda S, c, lo, hi: h7_signals(S, c["K7"], lo, hi),
        "EXP-006": lambda S, c, lo, hi: [x for x in (h3_signals(S, c["P"], lo, hi) if c["F"] == "H3" else h4_signals(S, c["M4"], lo, hi)) if btc_up(x[0])]}
 
 def eligible(U, s, m):

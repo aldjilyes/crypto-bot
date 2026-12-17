@@ -1,0 +1,13 @@
+# EXP-012 — H7 Early unusual activity with a quiet price (pre-registered 2026-12-17 01:15, before any run)
+- **Signal at the close of 1h bar i:**
+  - trade count n[i] ≥ K × mean n of bars i-72 .. i-1;
+  - |c[i]/c[i-1] − 1| ≤ 2 % (price still quiet);
+  - taker-buy share ≥ 0.55;
+  - 24h qv ≥ 2 M USDT.
+  - Cooldown 24 h per coin.
+- **Grid (4 configurations):**
+  - K ∈ {3, 6}
+  - Exit ∈ {
+    - E9: stop 5 %, target 10 %, max 24 h;
+    - E2 }
+- **Selection:** as EXP-011.
