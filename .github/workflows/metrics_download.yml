@@ -23,5 +23,5 @@ jobs:
       - name: Upload to release
         run: |
           TAG=data-futures-metrics-v1
-          gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --title "$TAG" --notes "Binance USD-M 5m metrics (OI, long/short ratios), per symbol-year gzip CSV"
-          cd /home/runner/metrics && tar -cf metrics_${{ inputs.start }}_shard${{ matrix.shard }}.tar *.csv.gz && gh release upload $TAG metrics_${{ inputs.start }}_shard${{ matrix.shard }}.tar --clobber
+          gh release view $TAG -R ${{ github.repository }} >/dev/null 2>&1 || gh release create $TAG -R ${{ github.repository }} --title "$TAG" --notes "Binance USD-M 5m metrics (OI, long/short ratios), per symbol-year gzip CSV"
+          cd /home/runner/metrics && tar -cf metrics_${{ inputs.start }}_shard${{ matrix.shard }}.tar *.csv.gz && gh release upload $TAG -R ${{ github.repository }} metrics_${{ inputs.start }}_shard${{ matrix.shard }}.tar --clobber
