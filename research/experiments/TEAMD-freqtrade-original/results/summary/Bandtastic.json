@@ -1,0 +1,105 @@
+{
+ "strategy": "Bandtastic",
+ "loaded": true,
+ "timeframe": "15m",
+ "stoploss": -0.345,
+ "minimal_roi": {
+  "0": 0.162,
+  "69": 0.097,
+  "229": 0.061,
+  "566": 0
+ },
+ "trailing": [
+  true,
+  0.01,
+  0.058,
+  false
+ ],
+ "use_exit_signal": true,
+ "exit_profit_only": false,
+ "ignore_roi_if_entry_signal": false,
+ "startup_candle_count": 999,
+ "custom_stoploss": false,
+ "custom_exit": false,
+ "confirm_trade_entry": false,
+ "path": "fast",
+ "pair_errors": {},
+ "n_pairs_ok": 149,
+ "n_entry_signals": 4966343,
+ "n_excluded_universe_flags": 40,
+ "years": {
+  "2023": {
+   "n": 87723,
+   "gross_mean_pct": 0.173,
+   "net_mean_pct": -0.274,
+   "win_pct": 49.7,
+   "pf": 0.708,
+   "max_consec_losses": 84,
+   "acct_end": 4.709,
+   "acct_trades": 369,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 74706,
+    "roi": 11229,
+    "trail": 1787,
+    "stop": 1
+   }
+  },
+  "2024": {
+   "n": 87607,
+   "gross_mean_pct": 0.088,
+   "net_mean_pct": -0.314,
+   "win_pct": 52.9,
+   "pf": 0.717,
+   "max_consec_losses": 109,
+   "acct_end": 4.876,
+   "acct_trades": 222,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 74791,
+    "roi": 11010,
+    "trail": 1798,
+    "stop": 4,
+    "force_exit": 4
+   }
+  },
+  "2025": {
+   "n": 78483,
+   "gross_mean_pct": -0.063,
+   "net_mean_pct": -0.57,
+   "win_pct": 49.7,
+   "pf": 0.555,
+   "max_consec_losses": 203,
+   "acct_end": 4.984,
+   "acct_trades": 46,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 66946,
+    "roi": 9553,
+    "trail": 1956,
+    "stop": 22,
+    "force_exit": 6
+   }
+  },
+  "2026": {
+   "n": 64938,
+   "gross_mean_pct": 0.073,
+   "net_mean_pct": -0.674,
+   "win_pct": 38.8,
+   "pf": 0.416,
+   "max_consec_losses": 83,
+   "acct_end": 4.503,
+   "acct_trades": 82,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 55502,
+    "roi": 8463,
+    "trail": 946,
+    "force_exit": 24,
+    "stop": 3
+   }
+  },
+  "pass": false
+ },
+ "seconds": 70.2
+}

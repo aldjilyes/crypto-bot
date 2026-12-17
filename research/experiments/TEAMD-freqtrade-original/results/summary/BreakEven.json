@@ -1,0 +1,29 @@
+{
+ "strategy": "BreakEven",
+ "loaded": true,
+ "timeframe": "5m",
+ "stoploss": -0.05,
+ "minimal_roi": {
+  "0": 0.01,
+  "10": 0
+ },
+ "trailing": [
+  false,
+  null,
+  0.0,
+  false
+ ],
+ "use_exit_signal": true,
+ "exit_profit_only": false,
+ "ignore_roi_if_entry_signal": false,
+ "startup_candle_count": 0,
+ "custom_stoploss": false,
+ "custom_exit": false,
+ "confirm_trade_entry": false,
+ "path": "fast",
+ "pair_errors": {},
+ "n_pairs_ok": 149,
+ "n_entry_signals": 0,
+ "years": {},
+ "seconds": 42.5
+}

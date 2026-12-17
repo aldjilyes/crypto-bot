@@ -1,0 +1,101 @@
+{
+ "strategy": "ASDTSRockwellTrading",
+ "loaded": true,
+ "timeframe": "5m",
+ "stoploss": -0.3,
+ "minimal_roi": {
+  "0": 0.05,
+  "20": 0.04,
+  "30": 0.03,
+  "60": 0.01
+ },
+ "trailing": [
+  false,
+  null,
+  0.0,
+  false
+ ],
+ "use_exit_signal": true,
+ "exit_profit_only": false,
+ "ignore_roi_if_entry_signal": false,
+ "startup_candle_count": 0,
+ "custom_stoploss": false,
+ "custom_exit": false,
+ "confirm_trade_entry": false,
+ "path": "fast",
+ "pair_errors": {},
+ "n_pairs_ok": 149,
+ "n_entry_signals": 16408073,
+ "n_excluded_universe_flags": 250,
+ "years": {
+  "2023": {
+   "n": 521812,
+   "gross_mean_pct": -0.009,
+   "net_mean_pct": -0.461,
+   "win_pct": 17.7,
+   "pf": 0.313,
+   "max_consec_losses": 226,
+   "acct_end": 4.967,
+   "acct_trades": 59,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 457095,
+    "roi": 64716,
+    "stop": 1
+   }
+  },
+  "2024": {
+   "n": 515599,
+   "gross_mean_pct": 0.003,
+   "net_mean_pct": -0.396,
+   "win_pct": 21.3,
+   "pf": 0.384,
+   "max_consec_losses": 251,
+   "acct_end": 4.928,
+   "acct_trades": 137,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 438240,
+    "roi": 77356,
+    "force_exit": 2,
+    "stop": 1
+   }
+  },
+  "2025": {
+   "n": 453981,
+   "gross_mean_pct": -0.025,
+   "net_mean_pct": -0.53,
+   "win_pct": 18.5,
+   "pf": 0.275,
+   "max_consec_losses": 355,
+   "acct_end": 4.986,
+   "acct_trades": 162,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 391814,
+    "roi": 62159,
+    "stop": 5,
+    "force_exit": 3
+   }
+  },
+  "2026": {
+   "n": 372673,
+   "gross_mean_pct": -0.054,
+   "net_mean_pct": -0.798,
+   "win_pct": 13.1,
+   "pf": 0.155,
+   "max_consec_losses": 282,
+   "acct_end": 4.982,
+   "acct_trades": 56,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 329308,
+    "roi": 43310,
+    "force_exit": 52,
+    "stop": 3
+   }
+  },
+  "pass": false
+ },
+ "seconds": 162.0
+}

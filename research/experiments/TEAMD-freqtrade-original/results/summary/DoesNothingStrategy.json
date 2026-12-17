@@ -1,0 +1,5 @@
+{
+ "strategy": "DoesNothingStrategy",
+ "loaded": null,
+ "skipped": "does nothing (no signals, ROI 100000)"
+}

@@ -1,0 +1,95 @@
+{
+ "strategy": "BinHV27",
+ "loaded": true,
+ "timeframe": "5m",
+ "stoploss": -0.5,
+ "minimal_roi": {
+  "0": 1
+ },
+ "trailing": [
+  false,
+  null,
+  0.0,
+  false
+ ],
+ "use_exit_signal": true,
+ "exit_profit_only": false,
+ "ignore_roi_if_entry_signal": false,
+ "startup_candle_count": 0,
+ "custom_stoploss": false,
+ "custom_exit": false,
+ "confirm_trade_entry": false,
+ "path": "fast",
+ "pair_errors": {},
+ "n_pairs_ok": 149,
+ "n_entry_signals": 259078,
+ "n_excluded_universe_flags": 18,
+ "years": {
+  "2023": {
+   "n": 29772,
+   "gross_mean_pct": 0.269,
+   "net_mean_pct": -0.197,
+   "win_pct": 49.0,
+   "pf": 0.747,
+   "max_consec_losses": 66,
+   "acct_end": 4.958,
+   "acct_trades": 197,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 29771,
+    "roi": 1
+   }
+  },
+  "2024": {
+   "n": 29517,
+   "gross_mean_pct": 0.041,
+   "net_mean_pct": -0.364,
+   "win_pct": 51.5,
+   "pf": 0.648,
+   "max_consec_losses": 116,
+   "acct_end": 4.887,
+   "acct_trades": 58,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 29514,
+    "force_exit": 2,
+    "stop": 1
+   }
+  },
+  "2025": {
+   "n": 28852,
+   "gross_mean_pct": -0.045,
+   "net_mean_pct": -0.561,
+   "win_pct": 45.6,
+   "pf": 0.563,
+   "max_consec_losses": 124,
+   "acct_end": 4.872,
+   "acct_trades": 113,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 28730,
+    "stop": 97,
+    "roi": 24,
+    "force_exit": 1
+   }
+  },
+  "2026": {
+   "n": 27129,
+   "gross_mean_pct": 0.162,
+   "net_mean_pct": -0.628,
+   "win_pct": 32.8,
+   "pf": 0.345,
+   "max_consec_losses": 83,
+   "acct_end": 4.779,
+   "acct_trades": 119,
+   "acct_stopped_below5": true,
+   "reasons": {
+    "exit_signal": 27124,
+    "force_exit": 3,
+    "stop": 2
+   }
+  },
+  "pass": false
+ },
+ "seconds": 64.0
+}

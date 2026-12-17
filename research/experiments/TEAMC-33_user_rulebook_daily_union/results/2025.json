@@ -1,0 +1,120 @@
+{
+ "union_q0.5|2025": {
+  "n": 216,
+  "mean_pct": -1.923,
+  "median_pct": -3.748,
+  "win_pct": 12.0,
+  "avg_win_pct": 13.87,
+  "avg_loss_pct": -4.09,
+  "pf": 0.465,
+  "ci95_mean_pct": [
+   -2.732,
+   -1.011
+  ],
+  "max_consec_losses": 51,
+  "mean_ex_top5_pct": -2.571,
+  "gross_pct": -1.367,
+  "avg_stop_pct": 3.65,
+  "avg_target_pct": 19.22,
+  "acct_7": {
+   "end": 6.2002,
+   "trades": 49,
+   "max_dd": 35.9,
+   "skipped": {
+    "busy": 167,
+    "notional": 0,
+    "risk": 0
+   }
+  },
+  "acct_37": {
+   "end": 32.6974,
+   "trades": 49,
+   "max_dd": 35.9,
+   "skipped": {
+    "busy": 167,
+    "notional": 0,
+    "risk": 0
+   }
+  },
+  "acct_37_5slots": {
+   "end": 26.07,
+   "trades": 142,
+   "max_dd": 32.7,
+   "skipped": {
+    "full": 74,
+    "notional": 0,
+    "risk": 0,
+    "same_coin": 0
+   }
+  },
+  "monthly": {
+   "2025-01": [
+    5,
+    -5.35
+   ],
+   "2025-02": [
+    1,
+    -4.75
+   ],
+   "2025-04": [
+    11,
+    3.43
+   ],
+   "2025-05": [
+    100,
+    -1.5
+   ],
+   "2025-06": [
+    5,
+    0.84
+   ],
+   "2025-07": [
+    71,
+    -2.93
+   ],
+   "2025-08": [
+    13,
+    -2.6
+   ],
+   "2025-09": [
+    5,
+    -3.22
+   ],
+   "2025-10": [
+    5,
+    -3.57
+   ]
+  },
+  "exit_reasons": {
+   "stop": [
+    189,
+    -4.1
+   ],
+   "target": [
+    22,
+    14.72
+   ],
+   "time": [
+    5,
+    7.29
+   ]
+  },
+  "sum_net_pct": -415.4,
+  "top_coins": [
+   [
+    "FISUSDT",
+    22.1
+   ],
+   [
+    "KMNOUSDT",
+    22.0
+   ],
+   [
+    "TRUMPUSDT",
+    20.5
+   ]
+  ],
+  "top_coin_share": null,
+  "n_coins": 168
+ }
+}

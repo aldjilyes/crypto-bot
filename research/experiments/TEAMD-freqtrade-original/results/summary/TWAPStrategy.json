@@ -1,0 +1,5 @@
+{
+ "strategy": "TWAPStrategy",
+ "loaded": null,
+ "skipped": "execution-algo example: adjust_trade_position/custom_stake_amount/can_short (position adjustment not simulated)"
+}
