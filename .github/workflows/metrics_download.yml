@@ -1,0 +1,27 @@
+name: futures-metrics-download
+on:
+  workflow_dispatch:
+    inputs:
+      start: {default: "2023-01-01"}
+      end: {default: "2023-12-31"}
+      symbols: {default: "data_coverage/metrics_symbols_2023.txt"}
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: {shard: [0, 1, 2, 3]}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 pipeline/download_metrics.py ${{ inputs.symbols }} ${{ inputs.start }} ${{ inputs.end }} /home/runner/metrics ${{ matrix.shard }}/4
+      - name: Upload to release
+        run: |
+          TAG=data-futures-metrics-v1
+          gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --title "$TAG" --notes "Binance USD-M 5m metrics (OI, long/short ratios), per symbol-year gzip CSV"
+          cd /home/runner/metrics && tar -cf metrics_${{ inputs.start }}_shard${{ matrix.shard }}.tar *.csv.gz && gh release upload $TAG metrics_${{ inputs.start }}_shard${{ matrix.shard }}.tar --clobber

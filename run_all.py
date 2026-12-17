@@ -27,8 +27,9 @@ def announcement_warnings():
         tx = _re.search(r'class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', blk, _re.S)
         title = _re.sub(r"<[^>]+>", "", html.unescape(_re.sub(r"<br\s*/?>", "\n", tx.group(1)))).strip().split("\n")[0] if tx else ""
         if _re.search(r"Delist|Monitoring Tag|Seed Tag|Cease|Suspend", title, _re.I): out.append(f"⚠️ إعلان Binance: {title[:200]}")
+    first = st["last_id"] == 0
     if ids: st["last_id"] = max(st["last_id"], max(int(i) for i in ids))
-    json.dump(st, open(st_f, "w")); return out
+    json.dump(st, open(st_f, "w")); return [] if first else out
 
 trade, watch, errs = [], [], []
 for f, to in [("p7_scan.py", 300), ("p8_scan.py", 300), ("p9_scan.py", 600), ("wide_wake.py", 300)]:
