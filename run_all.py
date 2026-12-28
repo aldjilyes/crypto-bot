@@ -31,6 +31,19 @@ def announcement_warnings():
     if ids: st["last_id"] = max(st["last_id"], max(int(i) for i in ids))
     json.dump(st, open(st_f, "w")); return [] if first else out
 
+def ma50_cross():
+    """Alert when BTC or ETH daily close crosses its 50-day mean (EXP-010 paper rule)."""
+    f = "ma50_state.json"; st = json.load(open(f)) if os.path.exists(f) else {}; out = []
+    for sym in ("BTCUSDT", "ETHUSDT"):
+        try:
+            k = json.load(urllib.request.urlopen(f"https://data-api.binance.vision/api/v3/klines?symbol={sym}&interval=1d&limit=52", timeout=30))[:-1]
+        except Exception as e: print("ma50 fetch failed", e); continue
+        c = [float(a[4]) for a in k]; ma = sum(c[-50:]) / 50; up = c[-1] > ma; prev = st.get(sym)
+        if prev is not None and prev != up:
+            out.append(f"📈 {sym[:-4]} أغلق يوميًا {'فوق' if up else 'تحت'} متوسط 50 يومًا ({c[-1]:,.2f} مقابل {ma:,.2f}) — قاعدة MA50 الورقية: {'شراء/احتفاظ' if up else 'خروج إلى نقد'} (واعدة وغير معتمدة؛ الحلال قرارك)")
+        st[sym] = up
+    json.dump(st, open(f, "w")); return out
+
 trade, watch, errs = [], [], []
 for f, to in [("p7_scan.py", 300), ("p8_scan.py", 300), ("p9_scan.py", 600), ("wide_wake.py", 300)]:
     r = run(f, to)
@@ -42,7 +55,7 @@ for f, to in [("p7_scan.py", 300), ("p8_scan.py", 300), ("p9_scan.py", 600), ("w
             continue
         watch.append(f"[{NAMES[f]}] {e}")
 
-watch = announcement_warnings() + watch
+watch = ma50_cross() + announcement_warnings() + watch
 if os.environ.get("TEST_NOTIFY") == "1": watch.append("🔔 اختبار إشعار — تجاهل هذه الرسالة")
 if not (trade or watch):
     print("no events", errs); raise SystemExit
