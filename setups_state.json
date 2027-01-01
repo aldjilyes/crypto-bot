@@ -5,7 +5,7 @@
   "fill": 5.18e-05,
   "stop": 4.85e-05,
   "be": false,
-  "last": 5.1e-05
+  "last": 5.03e-05
  },
  "2027-01-01_BANANA": {
   "status": "OPEN",
@@ -13,7 +13,7 @@
   "fill": 4.75,
   "stop": 4.4,
   "be": false,
-  "last": 4.682
+  "last": 4.66
  },
  "2027-01-01_BICO_A": {
   "status": "STOP",
@@ -38,6 +38,19 @@
   "status": "PENDING"
  },
  "2027-01-01b_HEMI": {
-  "status": "PENDING"
+  "status": "OPEN",
+  "fill_t": "2027-01-01T13:26:00Z",
+  "fill": 0.00233,
+  "stop": 0.00215,
+  "be": false,
+  "last": 0.00236
+ },
+ "2027-01-01_HEMI_REAL": {
+  "status": "OPEN",
+  "fill_t": "2027-01-01T13:42:00Z",
+  "fill": 0.00237,
+  "stop": 0.00215,
+  "be": false,
+  "last": null
  }
 }

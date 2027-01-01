@@ -20,6 +20,8 @@ for s in S:
     t0 = P(s["created"])
     try: m1 = kl(s["sym"], "1m", t0); m15 = kl(s["sym"], "15m", t0)
     except Exception as e: print(s["id"], "fetch", e); continue
+    if z["status"] == "PENDING" and s.get("filled_at"):
+        z = {"status": "OPEN", "fill_t": s["filled_at"], "fill": s["entry"], "stop": s["stop"], "be": False}
     if z["status"] == "PENDING":
         arm = None
         if s["type"] == "breakout" or s.get("confirm_close_above"):
