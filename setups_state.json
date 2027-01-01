@@ -1,11 +1,14 @@
 {
  "2027-01-01_SPELL": {
-  "status": "OPEN",
+  "status": "STOP",
   "fill_t": "2027-01-01T11:45:00Z",
   "fill": 5.18e-05,
   "stop": 4.85e-05,
   "be": false,
-  "last": 5.01e-05
+  "last": 5.01e-05,
+  "exit": 4.85e-05,
+  "exit_t": "2027-01-01T22:42:00Z",
+  "net_pct": -6.56
  },
  "2027-01-01_BANANA": {
   "status": "STOP",
