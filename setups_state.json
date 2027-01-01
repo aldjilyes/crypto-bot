@@ -3,7 +3,12 @@
   "status": "PENDING"
  },
  "2027-01-01_BANANA": {
-  "status": "PENDING"
+  "status": "OPEN",
+  "fill_t": "2027-01-01T11:04:00Z",
+  "fill": 4.75,
+  "stop": 4.4,
+  "be": false,
+  "last": 4.81
  },
  "2027-01-01_BICO_A": {
   "status": "PENDING"
