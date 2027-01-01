@@ -5,7 +5,7 @@
   "fill": 5.18e-05,
   "stop": 4.85e-05,
   "be": false,
-  "last": 5.17e-05
+  "last": 5.09e-05
  },
  "2027-01-01_BANANA": {
   "status": "OPEN",
@@ -13,10 +13,17 @@
   "fill": 4.75,
   "stop": 4.4,
   "be": false,
-  "last": 4.817
+  "last": 4.842
  },
  "2027-01-01_BICO_A": {
-  "status": "PENDING"
+  "status": "STOP",
+  "fill_t": "2027-01-01T12:06:00Z",
+  "fill": 0.0108,
+  "stop": 0.0101,
+  "be": false,
+  "exit": 0.0101,
+  "exit_t": "2027-01-01T12:35:00Z",
+  "net_pct": -6.67
  },
  "2027-01-01_BICO_B": {
   "status": "PENDING"
