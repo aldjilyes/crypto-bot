@@ -66,6 +66,7 @@ lines = [f"## حالة السوق — {time.strftime('%Y-%m-%d', time.gmtime())}
  "", "تذكير: الحلال يُتحقق منه قبل الشراء. لا توجد أوامر تلقائية.", "@aldjilyes"]
 body = "\n".join(lines); title = f"☀️ تقرير الصباح {time.strftime('%Y-%m-%d', time.gmtime())}"; print(body)
 tok, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+if os.path.exists("NOTIFY_OFF"): tok = None  # notifications paused by user 2027-01-01; logs still printed
 if tok:
     urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{repo}/issues", method="POST",
         data=json.dumps({"title": title, "body": body}).encode(), headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}), timeout=20)

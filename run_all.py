@@ -68,6 +68,7 @@ title = ("⚠️ يوم انهيار: " if trade else "👀 مراقبة: ") + t
 print(title); print(body)
 
 tok, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+if os.path.exists("NOTIFY_OFF"): tok = None  # notifications paused by user 2027-01-01; logs still printed
 if tok and repo:
     req = urllib.request.Request(f"https://api.github.com/repos/{repo}/issues", method="POST",
         data=json.dumps({"title": title, "body": body}).encode(),
