@@ -13,7 +13,7 @@
   "fill": 4.75,
   "stop": 4.4,
   "be": false,
-  "last": 4.66
+  "last": 4.669
  },
  "2027-01-01_BICO_A": {
   "status": "STOP",
@@ -43,7 +43,7 @@
   "fill": 0.00233,
   "stop": 0.00215,
   "be": false,
-  "last": 0.00236
+  "last": 0.00242
  },
  "2027-01-01_HEMI_REAL": {
   "status": "OPEN",
@@ -51,6 +51,6 @@
   "fill": 0.00237,
   "stop": 0.00215,
   "be": false,
-  "last": null
+  "last": 0.00242
  }
 }
