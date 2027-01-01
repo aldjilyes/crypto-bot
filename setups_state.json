@@ -1,6 +1,11 @@
 {
  "2027-01-01_SPELL": {
-  "status": "PENDING"
+  "status": "OPEN",
+  "fill_t": "2027-01-01T11:45:00Z",
+  "fill": 5.18e-05,
+  "stop": 4.85e-05,
+  "be": false,
+  "last": 5.17e-05
  },
  "2027-01-01_BANANA": {
   "status": "OPEN",
@@ -8,7 +13,7 @@
   "fill": 4.75,
   "stop": 4.4,
   "be": false,
-  "last": 4.81
+  "last": 4.817
  },
  "2027-01-01_BICO_A": {
   "status": "PENDING"
