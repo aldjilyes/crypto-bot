@@ -17,6 +17,7 @@ S = json.load(open("setups.json")); st = json.load(open("setups_state.json")) if
 for s in S:
     z = st.get(s["id"], {"status": "PENDING"})
     if z["status"] in ("TARGET", "STOP", "BREAKEVEN", "EXPIRED"): st[s["id"]] = z; continue
+    z.pop("exit", None); z.pop("exit_t", None); z.pop("net_pct", None)
     t0 = P(s["created"])
     try: m1 = kl(s["sym"], "1m", t0); m15 = kl(s["sym"], "15m", t0)
     except Exception as e: print(s["id"], "fetch", e); continue
@@ -36,7 +37,7 @@ for s in S:
         if fill: z = {"status": "OPEN", "fill_t": iso(fill[0]), "fill": fill[1], "stop": s["stop"], "be": False}
         elif m1 and m1[-1]["t"] > t0 + 86400000: z = {"status": "EXPIRED"}
     if z["status"] == "OPEN":
-        ft = P(z["fill_t"]); e = z["fill"]
+        ft = P(z["fill_t"]); e = z["fill"]; z["stop"] = s["stop"]; z["be"] = False   # replay from fill with original stop (no look-ahead)
         for c in m1:
             if c["t"] < ft: continue
             if c["l"] <= z["stop"]:
