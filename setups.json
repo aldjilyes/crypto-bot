@@ -1,8 +1,99 @@
 [
- {"id":"2027-01-01_SPELL","sym":"SPELLUSDT","created":"2027-01-01T10:58:00Z","type":"limit","entry":0.0000518,"zone_hi":0.0000520,"confirm_close_above":0.0000515,"stop":0.0000485,"target":0.0000590,"halal":"غير حلال على الأرجح (إقراض ربوي Abracadabra)","real":false},
- {"id":"2027-01-01_BANANA","sym":"BANANAUSDT","created":"2027-01-01T10:58:00Z","type":"limit","entry":4.75,"zone_hi":4.80,"stop":4.40,"target":5.45,"halal":"غير متحقق","real":false},
- {"id":"2027-01-01_BICO_A","sym":"BICOUSDT","created":"2027-01-01T10:58:00Z","type":"limit","entry":0.0108,"zone_hi":0.0108,"stop":0.0101,"target":0.0118,"halal":"مشكوك 50/100","real":false},
- {"id":"2027-01-01_BICO_B","sym":"BICOUSDT","created":"2027-01-01T10:58:00Z","type":"breakout","level":0.0118,"entry":0.0119,"stop":0.0111,"target":0.0125,"halal":"مشكوك 50/100","real":false},
- {"id":"2027-01-01_WLFI","sym":"WLFIUSDT","created":"2027-01-01T10:58:00Z","type":"breakout","level":0.0068,"entry":0.0068,"stop":0.0065,"target":0.0072,"halal":"مشكوك، والمنصة فيها إقراض بفائدة","real":false},
- {"id":"2027-01-01_CHIP","sym":"CHIPUSDT","created":"2027-01-01T10:58:00Z","type":"breakout","level":0.0238,"entry":0.0238,"stop":0.0226,"target":0.0250,"halal":"غير حلال على الأرجح (بروتوكول إقراض)","real":false}
+ {
+  "id": "2027-01-01_SPELL",
+  "sym": "SPELLUSDT",
+  "created": "2027-01-01T10:58:00Z",
+  "type": "limit",
+  "entry": 5.18e-05,
+  "zone_hi": 5.2e-05,
+  "confirm_close_above": 5.15e-05,
+  "stop": 4.85e-05,
+  "target": 5.9e-05,
+  "halal": "غير حلال على الأرجح (إقراض ربوي Abracadabra)",
+  "real": false
+ },
+ {
+  "id": "2027-01-01_BANANA",
+  "sym": "BANANAUSDT",
+  "created": "2027-01-01T10:58:00Z",
+  "type": "limit",
+  "entry": 4.75,
+  "zone_hi": 4.8,
+  "stop": 4.4,
+  "target": 5.45,
+  "halal": "غير متحقق",
+  "real": false
+ },
+ {
+  "id": "2027-01-01_BICO_A",
+  "sym": "BICOUSDT",
+  "created": "2027-01-01T10:58:00Z",
+  "type": "limit",
+  "entry": 0.0108,
+  "zone_hi": 0.0108,
+  "stop": 0.0101,
+  "target": 0.0118,
+  "halal": "مشكوك 50/100",
+  "real": false
+ },
+ {
+  "id": "2027-01-01_BICO_B",
+  "sym": "BICOUSDT",
+  "created": "2027-01-01T10:58:00Z",
+  "type": "breakout",
+  "level": 0.0118,
+  "entry": 0.0119,
+  "stop": 0.0111,
+  "target": 0.0125,
+  "halal": "مشكوك 50/100",
+  "real": false
+ },
+ {
+  "id": "2027-01-01_WLFI",
+  "sym": "WLFIUSDT",
+  "created": "2027-01-01T10:58:00Z",
+  "type": "breakout",
+  "level": 0.0068,
+  "entry": 0.0068,
+  "stop": 0.0065,
+  "target": 0.0072,
+  "halal": "مشكوك، والمنصة فيها إقراض بفائدة",
+  "real": false
+ },
+ {
+  "id": "2027-01-01_CHIP",
+  "sym": "CHIPUSDT",
+  "created": "2027-01-01T10:58:00Z",
+  "type": "breakout",
+  "level": 0.0238,
+  "entry": 0.0238,
+  "stop": 0.0226,
+  "target": 0.025,
+  "halal": "غير حلال على الأرجح (بروتوكول إقراض)",
+  "real": false
+ },
+ {
+  "id": "2027-01-01b_TIA",
+  "sym": "TIAUSDT",
+  "created": "2027-01-01T13:16:00Z",
+  "type": "breakout",
+  "level": 0.2693,
+  "entry": 0.27,
+  "stop": 0.258,
+  "target": 0.285,
+  "halal": "حلال 85/100 (halalscreener)",
+  "real": false
+ },
+ {
+  "id": "2027-01-01b_HEMI",
+  "sym": "HEMIUSDT",
+  "created": "2027-01-01T13:16:00Z",
+  "type": "limit",
+  "entry": 0.00233,
+  "zone_hi": 0.00235,
+  "stop": 0.00215,
+  "target": 0.00268,
+  "halal": "غير متحقق",
+  "real": false
+ }
 ]
