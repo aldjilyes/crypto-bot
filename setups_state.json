@@ -5,15 +5,18 @@
   "fill": 5.18e-05,
   "stop": 4.85e-05,
   "be": false,
-  "last": 5.13e-05
+  "last": 5.01e-05
  },
  "2027-01-01_BANANA": {
-  "status": "OPEN",
+  "status": "STOP",
   "fill_t": "2027-01-01T11:04:00Z",
   "fill": 4.75,
   "stop": 4.4,
   "be": false,
-  "last": 4.59
+  "last": 4.59,
+  "exit": 4.4,
+  "exit_t": "2027-01-01T14:54:00Z",
+  "net_pct": -7.55
  },
  "2027-01-01_BICO_A": {
   "status": "STOP",
@@ -38,19 +41,25 @@
   "status": "PENDING"
  },
  "2027-01-01b_HEMI": {
-  "status": "OPEN",
+  "status": "BREAKEVEN",
   "fill_t": "2027-01-01T13:26:00Z",
   "fill": 0.00233,
   "stop": 0.00233,
   "be": true,
-  "last": 0.00241
+  "last": 0.00241,
+  "exit": 0.00233,
+  "exit_t": "2027-01-01T14:46:00Z",
+  "net_pct": -0.2
  },
  "2027-01-01_HEMI_REAL": {
-  "status": "OPEN",
+  "status": "BREAKEVEN",
   "fill_t": "2027-01-01T13:42:00Z",
   "fill": 0.00237,
   "stop": 0.00237,
   "be": true,
-  "last": 0.00241
+  "last": 0.00241,
+  "exit": 0.00237,
+  "exit_t": "2027-01-01T14:39:00Z",
+  "net_pct": -0.2
  }
 }
