@@ -32,13 +32,13 @@
   "net_pct": -6.67
  },
  "2027-01-01_BICO_B": {
-  "status": "PENDING"
+  "status": "EXPIRED"
  },
  "2027-01-01_WLFI": {
-  "status": "PENDING"
+  "status": "EXPIRED"
  },
  "2027-01-01_CHIP": {
-  "status": "PENDING"
+  "status": "EXPIRED"
  },
  "2027-01-01b_TIA": {
   "status": "PENDING"
